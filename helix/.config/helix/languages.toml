@@ -129,6 +129,37 @@ language-servers = ["vscode-json-language-server"]
 indent = { tab-width = 2, unit = "  " }
 
 # ---------------------------------------------------------------------------
+# Markdown
+# ---------------------------------------------------------------------------
+# markdown-oxide (https://github.com/Feel-ix-343/markdown-oxide) provides wiki
+# links, backlinks, completion and diagnostics. Helix defaults to marksman;
+# override the language so the installed oxide server is used instead.
+[language-server.markdown-oxide]
+command = "markdown-oxide"
+
+[[language]]
+name = "markdown"
+scope = "source.markdown"
+file-types = ["md", "markdown"]
+language-servers = ["markdown-oxide"]
+
+# ---------------------------------------------------------------------------
+# YAML
+# ---------------------------------------------------------------------------
+# yaml-language-server (Red Hat) with schema-store validation and formatting.
+[language-server.yaml-language-server]
+command = "yaml-language-server"
+args = ["--stdio"]
+config = { yaml = { validate = true, hover = true, completion = true, format = { enable = true }, schemaStore = { enable = true, url = "https://www.schemastore.org/api/json/catalog.json" } } }
+
+[[language]]
+name = "yaml"
+scope = "source.yaml"
+file-types = ["yml", "yaml"]
+language-servers = ["yaml-language-server"]
+indent = { tab-width = 2, unit = "  " }
+
+# ---------------------------------------------------------------------------
 # Assembly
 # ---------------------------------------------------------------------------
 # Helix's built-in `gas` (.s) and `nasm` (.asm/.S/.nasm) languages already use
