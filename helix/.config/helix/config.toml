@@ -69,7 +69,7 @@ cursor-line = "warning"
 "q" = "record_macro"                 # Start recording (q<register>, Vim style)
 "Q" = "replay_macro"                 # Play back macro (Vim style)
 
-"C-a" = ":! echo $(realpath %{buffer_name}) | wl-copy"
+"C-a" = ":! echo $(realpath %{buffer_name}) | pbcopy"
 
 [keys.select]
 # ---- Line navigation (Vim style, extend) ----
