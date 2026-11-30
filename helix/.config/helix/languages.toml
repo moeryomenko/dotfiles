@@ -4,9 +4,6 @@ command = "autotools-language-server"
 [language-server.make-ls]
 command = "make-ls"
 
-[language-server.bashls]
-command = "bashls"
-
 [language-server.css-variable-lsp]
 command = "css-variable-lsp"
 args = []
@@ -62,10 +59,6 @@ scope = "source.make"
 file-types = [{ glob = "[Mm]akefile" }, "mk"]
 language-servers = ["make-ls"]
 
-[[language]]
-name = "bash"
-language-servers = ["bashls"]
-
 # SELinux Type Enforcement policy modules (.te) and interface files (.if).
 # Grammar: https://github.com/moeryomenko/tree-sitter-selinux
 [[language]]
@@ -83,6 +76,21 @@ indent = { tab-width = 4, unit = "    " }
 [[grammar]]
 name = "selinux-te"
 source = { git = "https://github.com/moeryomenko/tree-sitter-selinux", rev = "dc813009a179083dcefc111bb2bc19418e50ab5c" }
+
+# ---------------------------------------------------------------------------
+# Bash / shell
+# ---------------------------------------------------------------------------
+# bashls (https://github.com/k8s-1/bashls, cargo: bashls) is a Rust Bash
+# language server providing completion, navigation, diagnostics and formatting.
+# It shells out to shellcheck for diagnostics and shfmt for formatting; both
+# are resolved on PATH.
+[language-server.bashls]
+command = "bashls"
+config = { bashIde = { shellcheckPath = "shellcheck", shfmt = { path = "shfmt" } } }
+
+[[language]]
+name = "bash"
+language-servers = ["bashls"]
 
 # ---------------------------------------------------------------------------
 # jq / JSON language servers
@@ -165,3 +173,112 @@ language-servers = ["asm-lsp-go"]
 [[grammar]]
 name = "goasm"
 source = { git = "https://github.com/zchee/tree-sitter-goasm", rev = "79ce6dd3a7795030cb4d8a4266eecee272738560" }
+
+# DAP debugging for C uses LLVM's lldb-dap.
+[[language]]
+name = "c"
+
+[language.debugger]
+name = "lldb-dap"
+transport = "stdio"
+command = "lldb-dap"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [{ name = "binary", completion = "filename" }]
+args = { program = "{0}" }
+
+[[language.debugger.templates]]
+name = "test binary"
+request = "launch"
+completion = [{ name = "test executable", completion = "filename" }]
+args = { program = "{0}" }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = ["pid"]
+args = { pid = "{0}" }
+
+# C++ test executables use the same binary-launch template.
+[[language]]
+name = "cpp"
+
+[language.debugger]
+name = "lldb-dap"
+transport = "stdio"
+command = "lldb-dap"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [{ name = "binary", completion = "filename" }]
+args = { program = "{0}" }
+
+[[language.debugger.templates]]
+name = "test binary"
+request = "launch"
+completion = [{ name = "test executable", completion = "filename" }]
+args = { program = "{0}" }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = ["pid"]
+args = { pid = "{0}" }
+
+# For Rust tests, run `cargo test --no-run`, then select the test executable.
+[[language]]
+name = "rust"
+
+[language.debugger]
+name = "lldb-dap"
+transport = "stdio"
+command = "lldb-dap"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [{ name = "binary", completion = "filename" }]
+args = { program = "{0}", runInTerminal = true }
+
+[[language.debugger.templates]]
+name = "test binary"
+request = "launch"
+completion = [{ name = "test executable", completion = "filename" }]
+args = { program = "{0}", runInTerminal = true }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = ["pid"]
+args = { pid = "{0}" }
+
+[[language]]
+name = "go"
+
+[language.debugger]
+name = "go"
+transport = "tcp"
+command = "dlv"
+args = ["dap"]
+port-arg = "-l 127.0.0.1:{}"
+
+[[language.debugger.templates]]
+name = "source"
+request = "launch"
+completion = [{ name = "entrypoint", completion = "filename", default = "." }]
+args = { mode = "debug", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "test"
+request = "launch"
+completion = [{ name = "tests", completion = "directory", default = "." }]
+args = { mode = "test", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = ["pid"]
+args = { mode = "local", processId = "{0}" }
