@@ -57,6 +57,11 @@
           "--mcp"
         ],
         "enabled": true
+      },
+      "ts-backend": {
+        "type": "remote",
+        "url": "https://ts-backend-mcp-navi.istio.k8s.2gis.dev/mcp",
+        "enabled": true
       }
     },
     "codegraph": {
