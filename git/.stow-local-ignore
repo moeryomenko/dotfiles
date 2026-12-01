@@ -1,0 +1,27 @@
+# The git-command test suites are development fixtures, not deployed config.
+# Without this rule Stow would link git/tests to ~/tests.
+^/tests
+
+# Built-in Stow defaults, repeated because a package-local ignore list
+# replaces the default list instead of extending it.
+RCS
+.+,v
+
+CVS
+\.\#.+
+\.cvsignore
+
+\.svn
+_darcs
+\.hg
+
+\.git
+\.gitignore
+\.gitmodules
+
+.+~
+\#.*\#
+
+^/README.*
+^/LICENSE.*
+^/COPYING
