@@ -71,6 +71,12 @@ cursor-line = "warning"
 
 "C-a" = ":! echo $(realpath %{buffer_name}) | wl-copy"
 
+# ---- JSONL line viewer (tmux popup) ----
+# <space>J opens the JSON object under the cursor in fx. The helper script
+# refuses files that are not .jsonl.
+[keys.normal.space]
+J = ":sh ~/.config/helix/bin/jsonl-fx-popup.sh '%{buffer_name}' %{cursor_line}"
+
 [keys.select]
 # ---- Line navigation (Vim style, extend) ----
 "0" = "extend_to_line_start"
