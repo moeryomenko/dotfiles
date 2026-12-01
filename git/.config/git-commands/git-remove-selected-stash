@@ -9,7 +9,7 @@ selected_stash=$(git stash list | \
 
 if [ "$selected_stash" != "" ]; then
 	# Extract the stash number
-	stash_number=$(echo "$selected_stash" | grep -oP '@{\K\d+')
+	stash_number=$(echo "$selected_stash" | sed -n 's/.*@{\([0-9]*\)}.*/\1/p')
 	echo "Dropping stash@{$stash_number}..."
 	git stash drop "stash@{$stash_number}"
 fi

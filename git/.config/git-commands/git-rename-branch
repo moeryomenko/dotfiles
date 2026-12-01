@@ -14,7 +14,7 @@ git push origin :"$1"
 git branch --unset-upstream "$2"
 
 # Push the new branch to remote
-git push origin "$1"
+git push origin "$2"
 
 # Reset the upstream branch for the new_name local branch
-git push origin -u "$1"
+git push origin -u "$2"

@@ -14,7 +14,7 @@ SHA=`git log -n 50 --pretty=format:'%h %s' --no-merges | fzf  \
            {}
            \" | \
            grep -o '[a-f0-9]\{7\}' | head -1 |
-           xargs -I % sh -c 'git show --color=always % | bat ' @- " | cut -c -7  | xargs -o`
+           xargs -I % sh -c 'git show --color=always % | bat ' @- " | cut -c -7  | xargs`
 
 [ "$SHA" = "" ] && exit
 

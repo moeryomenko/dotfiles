@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Non-interactive bat test double: prints the file named by the last argument.
+
+for last; do :; done
+cat -- "$last" 2>/dev/null || true
