@@ -40,3 +40,6 @@ containers/.config/containers/systemd/k8labs-hypervisor-agent.container
 gpg/.gnupg/openpgp-revocs.d/
 containers/.config/containers/systemd/cluster-api-hypervisor.container
 containers/.config/containers/systemd/registry.container
+
+# shellspec specs are not RSpec directories
+!git/tests/spec/

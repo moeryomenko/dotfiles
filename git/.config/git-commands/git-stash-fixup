@@ -7,7 +7,7 @@ target_commit=$(git stash list | grep -E "^$stash_ref" | grep -oE '[a-f0-9]{7,40
 
 if [ -z "$target_commit" ]; then
     echo "Error: Could not extract commit hash from $stash_ref"
-    return 1
+    exit 1
 fi
 
 echo "Extracted target commit: $target_commit"

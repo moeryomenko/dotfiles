@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Non-interactive fzf test double.
+#
+# FZF_STUB_SELECT - newline separated selections, one consumed per call
+# FZF_STUB_ARGS   - when set, receives argv (one argument per line)
+# FZF_STUB_INPUT  - when set, receives the raw candidate stream
+
+set -u
+
+[[ -n ${FZF_STUB_ARGS:-} ]] && printf '%s\n' "$@" >"$FZF_STUB_ARGS"
+
+if [[ -n ${FZF_STUB_INPUT:-} ]]; then
+	cat >"$FZF_STUB_INPUT"
+else
+	cat >/dev/null
+fi
+
+calls_file="${FZF_STUB_ARGS:-${FZF_STUB_INPUT:-/dev/null}}.calls"
+calls=0
+[[ -f $calls_file ]] && calls=$(<"$calls_file")
+calls=$((calls + 1))
+printf '%s\n' "$calls" >"$calls_file" 2>/dev/null || true
+
+entry=$(printf '%s\n' "${FZF_STUB_SELECT:-}" | sed -n "${calls}p")
+
+separator=$'\n'
+for arg in "$@"; do
+	[[ "$arg" == "--print0" ]] && separator=$'\0'
+done
+
+if [[ -n $entry ]]; then
+	printf '%s%s' "$entry" "$separator"
+fi
+
+exit 0
