@@ -70,6 +70,8 @@
 	pss     = pop-selected-stash
 	rss     = remove-selected-stash
 	ia      = interactive-add
+	swt     = skip-worktree
+	uswt    = unskip-worktree
 [commit]
 	gpgsign  = true
 	template = ~/.config/gitmessage
