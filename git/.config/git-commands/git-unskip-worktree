@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+cd -- "${GIT_PREFIX:-.}" || exit 1
+
+git ls-files -v | sed -n 's/^S //p' |
+	fzf --ansi --no-sort --reverse --tiebreak=index -m \
+		--preview 'bat --paging=never --color=always --style=numbers -- {} 2>/dev/null || git show :{} | bat --paging=never --color=always --style=numbers ' \
+		--bind 'space:toggle,alt-j:preview-down,alt-k:preview-up,ctrl-f:preview-page-down,ctrl-b:preview-page-up,q:abort' \
+		--preview-window=right:70% |
+	while IFS= read -r file; do
+		printf '%s\0' "$file"
+	done |
+	git update-index --no-skip-worktree -z --stdin

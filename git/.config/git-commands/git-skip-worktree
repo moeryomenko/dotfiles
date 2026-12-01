@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+cd -- "${GIT_PREFIX:-.}" || exit 1
+
+git ls-files -z |
+	fzf --read0 --print0 --ansi --no-sort --reverse --tiebreak=index -m \
+		--preview 'bat --paging=never --color=always --style=numbers -- {}' \
+		--bind 'space:toggle,alt-j:preview-down,alt-k:preview-up,ctrl-f:preview-page-down,ctrl-b:preview-page-up,q:abort' \
+		--preview-window=right:70% |
+	git update-index --skip-worktree -z --stdin
