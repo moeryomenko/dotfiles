@@ -1,0 +1,224 @@
+#!/usr/bin/env bash
+#
+# tmux-status-fit — compact a session's status-right when the window list no
+# longer fits the client width.
+#
+# Long window names crowd the window list and push the status-right off the
+# bar, where it degrades into an arbitrary clipped fragment. This script
+# measures the rendered window list against the client width and, when it
+# overflows, replaces the session's status-right with a short template that
+# keeps the information useful at a glance (time and battery). The session
+# option is unset again when the full bar fits, so the theme keeps ownership
+# of the full status-right.
+#
+# Options are set with -t, so only the target session changes and the full
+# layout of every other session is untouched.
+#
+# Usage: tmux-status-fit [--all] [--width N] [toggle|fit] [session]
+#
+#   --all        re-evaluate every session on the server
+#   --width N    override the client width (testing)
+#   toggle       pin or unpin compact mode for the session
+#   fit          re-evaluate the session (default)
+#
+# Session options:
+#   @status_fit_pinned   compact    manual override; bypasses automatic fitting
+#
+# Global options:
+#   @status_fit_auto         on|off   enable automatic fitting (default: on)
+#   @status_fit_right_width  N        columns reserved for the full status-right
+#   @status_right_compact             compact status-right template
+#
+# The reserve is the rendered width of the full bar. tmux does not expose it,
+# and expanding the bar outside a status redraw leaves every #() command
+# empty, so it is a constant tuned to the current theme (date, time, battery,
+# keyboard, interface, kube, volume, optional VPN). Raise it when a new segment
+# is added; the cost of a too-large value is compacting a few columns early.
+
+set -Eeuo pipefail
+IFS=$'\n\t'
+
+readonly PROG="${0##*/}"
+readonly UNIT=$'\037'
+readonly DEFAULT_RIGHT_WIDTH=85
+readonly DEFAULT_COMPACT='#[fg=#9ece6a,bg=#24283b]%H:%M #[fg=#a9b1d6,bg=#24283b]| #[fg=#7aa2f7,bg=#24283b]#(~/.tmux/battery.sh)'
+
+log() { printf '[%s] %s\n' "$PROG" "$*" >&2; }
+die() {
+  log "error: $*"
+  exit 1
+}
+
+tm() { command tmux "$@"; }
+
+usage() {
+  cat <<'EOF'
+Usage: tmux-status-fit [--all] [--width N] [toggle|fit] [session]
+
+  --all        re-evaluate every session on the server
+  --width N    override the client width (testing)
+  toggle       pin or unpin compact mode for the session
+  fit          re-evaluate the session (default)
+EOF
+}
+
+# Visible width of an already rendered format string. Style directives
+# (#[...]) take no columns and must not count towards the layout.
+width_of() {
+  local text="$1" plain="" prefix rest
+  while [[ $text == *'#['* ]]; do
+    prefix=${text%%'#['*}
+    rest=${text#*'#['}
+    [[ $rest == *']'* ]] || break
+    plain+=$prefix
+    text=${rest#*']'}
+  done
+  plain+=$text
+  printf '%d' "${#plain}"
+}
+
+main() {
+  local all=0 toggle=0 width_override="" session=""
+  local auto reserve compact_template allow_auto=1
+
+  while (($# > 0)); do
+    case "$1" in
+      --all) all=1 ;;
+      --width)
+        [[ $# -ge 2 ]] || die "--width needs a value"
+        width_override="$2"
+        shift
+        ;;
+      toggle) toggle=1 ;;
+      fit) ;;
+      -h | --help)
+        usage
+        exit 0
+        ;;
+      *)
+        [[ -z $session ]] || die "unexpected argument: $1"
+        session="$1"
+        ;;
+    esac
+    shift
+  done
+
+  auto=$(tm show-options -gv @status_fit_auto 2>/dev/null || true)
+  [[ $auto == off ]] && allow_auto=0
+  reserve=$(tm show-options -gv @status_fit_right_width 2>/dev/null || true)
+  [[ -n $reserve ]] || reserve=$DEFAULT_RIGHT_WIDTH
+  compact_template=$(tm show-options -gv @status_right_compact 2>/dev/null || true)
+  [[ -n $compact_template ]] || compact_template=$DEFAULT_COMPACT
+
+  if [[ -z $session ]]; then
+    session=$(tm display-message -p '#{session_id}' 2>/dev/null || true)
+    [[ -n $session ]] || die "no session given and no client attached"
+  fi
+
+  if ((toggle)); then
+    local pinned
+    pinned=$(tm show-options -qv -t "$session" @status_fit_pinned 2>/dev/null || true)
+    if [[ $pinned == compact ]]; then
+      tm set-option -u -t "$session" @status_fit_pinned
+      log "automatic fitting resumed for $session"
+    else
+      tm set-option -t "$session" @status_fit_pinned compact
+      log "compact status-right pinned for $session"
+    fi
+  fi
+
+  if ((all)); then
+    local id
+    for id in $(tm list-sessions -F '#{session_id}'); do
+      fit_session "$id" "$width_override" "$reserve" "$compact_template" "$allow_auto"
+    done
+    return 0
+  fi
+
+  fit_session "$session" "$width_override" "$reserve" "$compact_template" "$allow_auto"
+}
+
+fit_session() {
+  local session="$1" width_override="$2" reserve="$3" compact_template="$4" allow_auto="$5"
+  local data width left list count separator pinned="" fit="" local_right=0 local_len=0
+  local opts line cw
+
+  data=$(tm display-message -p -t "$session" \
+    "#{T:status-left}${UNIT}#{W:#{?window_active,#{T:window-status-current-format},#{T:window-status-format}}}${UNIT}#{session_windows}${UNIT}#{window-status-separator}" \
+    2>/dev/null) || return 0
+  IFS=$UNIT read -r left list count separator <<<"$data"
+
+  opts=$(tm show-options -t "$session" 2>/dev/null || true)
+  while IFS= read -r line; do
+    case $line in
+      '@status_fit '*) fit=${line#@status_fit } ;;
+      '@status_fit_pinned '*) pinned=${line#@status_fit_pinned } ;;
+      'status-right '*) local_right=1 ;;
+      'status-right-length '*) local_len=1 ;;
+    esac
+  done <<<"$opts"
+
+  if [[ $pinned == compact ]]; then
+    apply_compact "$session" "$fit" "$local_right" "$compact_template"
+    return 0
+  fi
+  ((allow_auto)) || return 0
+
+  if [[ -n $width_override ]]; then
+    width=$width_override
+  else
+    # Use the narrowest attached client: the bar must fit every one of them.
+    width=0
+    while IFS= read -r cw; do
+      [[ -n $cw ]] || continue
+      if ((width == 0 || cw < width)); then
+        width=$cw
+      fi
+    done < <(tm list-clients -t "$session" -F '#{client_width}' 2>/dev/null)
+  fi
+  [[ -n $width && $width -gt 20 ]] || return 0
+
+  # The window list is drawn from left_width + list_width, and the full
+  # status-right needs `reserve` columns. When that exceeds the client, the
+  # list would be clipped: give it the space by shrinking the right side.
+  local left_w list_w
+  left_w=$(width_of "$left")
+  list_w=$(list_width "$list" "$count" "$separator")
+  if ((left_w + list_w + reserve > width)); then
+    apply_compact "$session" "$fit" "$local_right" "$compact_template"
+  else
+    apply_full "$session" "$fit" "$local_right" "$local_len"
+  fi
+}
+
+# Width of the rendered window list: the concatenation of every window label
+# plus one separator between neighbours.
+list_width() {
+  local rendered="$1" count="$2" separator="$3" label_width sep_width separators
+  label_width=$(width_of "$rendered")
+  sep_width=$(width_of "$separator")
+  separators=$((count > 0 ? (count - 1) * sep_width : 0))
+  printf '%d' $((label_width + separators))
+}
+
+apply_compact() {
+  local session="$1" fit="$2" local_right="$3" compact_template="$4"
+  if [[ $fit == compact && $local_right -eq 1 ]]; then
+    return 0
+  fi
+  tm set-option -t "$session" status-right "$compact_template"
+  tm set-option -t "$session" status-right-length 40
+  tm set-option -t "$session" @status_fit compact
+}
+
+apply_full() {
+  local session="$1" fit="$2" local_right="$3" local_len="$4"
+  if [[ $fit == full && $local_right -eq 0 && $local_len -eq 0 ]]; then
+    return 0
+  fi
+  tm set-option -u -t "$session" status-right
+  tm set-option -u -t "$session" status-right-length
+  tm set-option -t "$session" @status_fit full
+}
+
+main "$@"
