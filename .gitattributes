@@ -1,0 +1,4 @@
+# Codex persists project trust in [projects."<path>"] tables and hook trust in
+# [hooks.state."<key>"] tables. The clean filter drops those sections before
+# Git stores the file, keeping local paths and hashes out of commits.
+codex/.codex/config.toml filter=codex-config
