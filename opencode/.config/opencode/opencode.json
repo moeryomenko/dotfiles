@@ -23,7 +23,11 @@
           "--from",
           "semble[mcp]",
           "semble"
-        ]
+        ],
+        "protocol": "2026-07-28",
+        "timeout": {
+          "startup": 60000
+        }
       },
       "mcp-dap-server": {
         "type": "local",
