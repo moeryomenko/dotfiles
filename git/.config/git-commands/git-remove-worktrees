@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+worktrees=$(git worktree list --porcelain | sed -n 's/^worktree //p')
+[[ -n $worktrees ]] || exit 0
+
+selected_worktrees=$(
+	printf '%s\n' "$worktrees" |
+		fzf \
+			--multi \
+			--bind 'space:toggle' \
+			--prompt 'Remove worktrees> ' \
+			--preview 'git -C {} status --short --branch'
+)
+
+[[ -n $selected_worktrees ]] || exit 0
+
+while IFS= read -r worktree; do
+	[[ -n $worktree ]] || continue
+	git worktree remove -f -- "$worktree" || exit
+done <<<"$selected_worktrees"

@@ -72,6 +72,8 @@
 	ia      = interactive-add
 	swt     = skip-worktree
 	uswt    = unskip-worktree
+	rw      = remove-worktrees
+	rmb     = remove-branches
 [commit]
 	gpgsign  = true
 	template = ~/.config/gitmessage

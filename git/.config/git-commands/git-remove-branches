@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+current_branch=$(git branch --show-current)
+branches=$(git for-each-ref --format='%(refname:short)' refs/heads |
+	grep -Fvx -- "$current_branch" || true)
+[[ -n $branches ]] || exit 0
+
+selected_branches=$(
+	printf '%s\n' "$branches" |
+		fzf \
+			--multi \
+			--bind 'space:toggle' \
+			--prompt 'Remove merged branches> ' \
+			--preview 'git log --oneline --decorate -10 {}'
+)
+
+[[ -n $selected_branches ]] || exit 0
+
+while IFS= read -r branch; do
+	[[ -n $branch ]] || continue
+	git branch -d -- "$branch" || exit
+done <<<"$selected_branches"
