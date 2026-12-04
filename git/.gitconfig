@@ -104,6 +104,8 @@
 	untracked = magenta
 [protocol]
 	version = 2
+[filter "codex-config"]
+	clean = $HOME/.codex/bin/codex-config-clean
 [filter "lfs"]
 	required = true
 	clean = git-lfs clean -- %f

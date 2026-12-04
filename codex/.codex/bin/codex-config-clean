@@ -1,0 +1,32 @@
+#!/bin/sh
+# Git clean filter for codex/.codex/config.toml.
+#
+# Codex persists per-project trust decisions as [projects."<path>"] tables and
+# hook trust hashes as [hooks.state."<key>"] tables in the user config. Both are
+# machine-local, so drop those sections before Git records the file. All other
+# settings stay versioned.
+#
+# Blank lines next to a dropped section are normalized so that trust updates
+# never produce formatting-only diffs.
+#
+# Stowed to ~/.codex/bin; the filter driver in the tracked git/.gitconfig
+# (~/.gitconfig) points at it.
+
+exec awk '
+    /^\[projects(\]|\.)/ { skip = 1; next }
+    /^\[hooks\.state(\]|\.)/ { skip = 1; next }
+    /^\[/ { skip = 0 }
+    skip { next }
+    /^[[:space:]]*$/ {
+        if (seen) pending_blank = 1
+        next
+    }
+    {
+        if (pending_blank) {
+            print ""
+            pending_blank = 0
+        }
+        print
+        seen = 1
+    }
+'
