@@ -32,10 +32,11 @@ inherits = "nord"
 "error" = "nord4"
 "hint" = "nord7"
 "warning" = "nord9"
-"diff.delta" = "nord9"
-"diff.minus" = "nord4"
-"diff.plus" = "nord7"
-"git.delta.moved" = "nord8"
+# Diff scopes style both plain patch text and the change gutter.
+"diff.delta" = { fg = "nord4", bg = "diff_modified" }
+"diff.minus" = { fg = "nord4", bg = "diff_deleted" }
+"diff.plus" = { fg = "nord4", bg = "diff_added" }
+"git.delta.moved" = { fg = "nord4", bg = "diff_moved" }
 
 "ui.window" = "nord3"
 "ui.menu.selected" = { fg = "nord6", bg = "nord2", modifiers = ["bold"] }
@@ -60,3 +61,7 @@ inherits = "nord"
 
 [palette]
 muted = "#8793A7"
+diff_added = "#3C4549"
+diff_deleted = "#3F3945"
+diff_modified = "#454649"
+diff_moved = "#3E3F4D"

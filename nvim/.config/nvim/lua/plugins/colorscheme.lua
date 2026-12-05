@@ -8,6 +8,7 @@ local muted = "#8793A7"
 local value = "#8FBCBB"
 local accent = "#88C0D0"
 local keyword = "#81A1C1"
+local diff = { add = "#3C4549", delete = "#3F3945", change = "#454649", text = "#523F4A" }
 
 return {
 	{
@@ -32,8 +33,8 @@ return {
 					magenta = keyword, magenta2 = emphasis, orange = value,
 					purple = keyword, red = text, red1 = emphasis, yellow = keyword,
 					error = emphasis, warning = keyword, info = accent, hint = value,
-					diff = { add = surface, delete = surface, change = surface, text = selection },
-					git = { add = value, delete = text, change = keyword, ignore = muted },
+					diff = diff,
+					git = { add = "#A3BE8C", delete = "#BF616A", change = "#EBCB8B", ignore = muted },
 					rainbow = { accent, value, keyword, emphasis, accent, value, keyword, emphasis },
 				}
 				for role, color in pairs(roles) do
@@ -48,6 +49,14 @@ return {
 				}
 			end,
 			on_highlights = function(hl)
+				hl.CursorLine = { bg = surface }
+				-- Plain patches use readable text. Diff-mode line backgrounds preserve syntax.
+				hl.diffAdded = { fg = text, bg = diff.add }
+				hl.diffRemoved = { fg = text, bg = diff.delete }
+				hl.diffChanged = { fg = text, bg = diff.change }
+				hl.DiffText = { fg = emphasis, bg = diff.text }
+				hl.DiffTextAdd = { fg = emphasis, bg = "#4B5653" }
+				hl.CursorLine = { bg = surface }
 				hl.Cursor = { fg = canvas, bg = accent }
 				hl.Visual = { fg = emphasis, bg = selection }
 				hl.PmenuSel = { fg = emphasis, bg = selection, bold = true }

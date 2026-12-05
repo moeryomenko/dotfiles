@@ -15,3 +15,32 @@
 	minus-style = syntax "#2E3440"
 	plus-emph-style = "#ECEFF4" "#434C5E" bold
 	minus-emph-style = "#ECEFF4" "#434C5E" underline
+	file-style = bold "#D8DEE9" "#3B4252"
+	file-decoration-style = "#4C566A" ul
+	hunk-header-style = file line-number "#D8DEE9" "#3B4252"
+	hunk-header-line-number-style = "#D8DEE9" "#3B4252"
+	zero-style = syntax normal
+
+	# Keep syntax on changed lines and use Snow Storm on exact changes.
+	keep-plus-minus-markers = true
+	plus-style = syntax "#3C4549"
+	minus-style = syntax "#3F3945"
+	plus-non-emph-style = plus-style
+	minus-non-emph-style = minus-style
+	plus-emph-style = bold "#ECEFF4" "#4B5653"
+	minus-emph-style = underline "#ECEFF4" "#523F4A"
+	line-numbers-left-style = "#4C566A"
+	line-numbers-right-style = "#4C566A"
+	line-numbers-zero-style = "#D8DEE9"
+	line-numbers-plus-style = "#A3BE8C"
+	line-numbers-minus-style = "#ECEFF4" "#523F4A"
+	whitespace-error-style = underline "#EBCB8B" "#3C4549"
+
+	# Git emits Nord 15 for moved lines. Reapply syntax over the move tint.
+	map-styles = "#B48EAD => syntax #3E3F4D"
+	merge-conflict-begin-symbol = "!"
+	merge-conflict-end-symbol = "!"
+	merge-conflict-ours-diff-header-style = bold "#ECEFF4" "#3C4549"
+	merge-conflict-theirs-diff-header-style = bold "#ECEFF4" "#3E3F4D"
+	merge-conflict-ours-diff-header-decoration-style = "#D08770" box
+	merge-conflict-theirs-diff-header-decoration-style = "#D08770" box
