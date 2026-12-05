@@ -6,8 +6,12 @@
 [delta]
 	navigate = true
 	light = false
-	syntax-theme = DarkNeon
+	syntax-theme = Nord
 	hyperlinks = true
-	commit-decoration-style = bold yellow box ul
-	file-decoration-style = blue ul
+	commit-decoration-style = bold "#88C0D0" box ul
+	file-decoration-style = "#88C0D0" ul
 	hunk-header-style = file line-number syntax
+	plus-style = syntax "#2E3440"
+	minus-style = syntax "#2E3440"
+	plus-emph-style = "#ECEFF4" "#434C5E" bold
+	minus-emph-style = "#ECEFF4" "#434C5E" underline
