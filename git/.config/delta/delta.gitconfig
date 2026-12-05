@@ -11,8 +11,8 @@
 	commit-decoration-style = bold "#88C0D0" box ul
 	file-decoration-style = "#88C0D0" ul
 	hunk-header-style = file line-number syntax
-	plus-style = syntax "#2E3440"
-	minus-style = syntax "#2E3440"
+	plus-style = syntax normal
+	minus-style = syntax normal
 	plus-emph-style = "#ECEFF4" "#434C5E" bold
 	minus-emph-style = "#ECEFF4" "#434C5E" underline
 	file-style = bold "#D8DEE9" "#3B4252"

@@ -17,6 +17,7 @@ return {
 		priority = 1000,
 		opts = {
 			style = "storm",
+			transparent = true,
 			cache = false, -- Keep local highlight overrides independent of the upstream cache.
 			on_colors = function(colors)
 				local roles = {

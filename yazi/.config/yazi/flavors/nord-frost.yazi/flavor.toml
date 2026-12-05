@@ -1,5 +1,5 @@
 [app]
-overall = { fg = "#D8DEE9", bg = "#2E3440" }
+overall = { fg = "#D8DEE9" }
 
 # : Manager [[[
 
