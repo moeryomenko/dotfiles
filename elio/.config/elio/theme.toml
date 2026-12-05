@@ -1,7 +1,7 @@
 # Polar Night surfaces and Frost accents.
 
 [palette]
-bg = "#2E3440"
+bg = "none"
 chrome = "#3B4252"
 chrome_alt = "#3B4252"
 chip_text = "#2E3440"
@@ -31,11 +31,11 @@ path_bg = "#2E3440"
 
 [preview.code]
 fg = "#D8DEE9"
-bg = "#2E3440"
+bg = "none"
 selection_bg = "#434C5E"
 selection_fg = "#ECEFF4"
 caret = "#88C0D0"
-line_highlight = "#2E3440"
+line_highlight = "none"
 line_number = "#8793A7"
 comment = "#8793A7"
 string = "#8FBCBB"

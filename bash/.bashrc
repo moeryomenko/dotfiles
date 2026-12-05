@@ -86,7 +86,7 @@ export PATH=$PATH:$HOME/.cargo/bin
 
 export GPG_TTY=$(tty)
 
-export FZF_DEFAULT_OPTS="--color=fg:#D8DEE9,bg:#2E3440,fg+:#ECEFF4,bg+:#434C5E,hl:#88C0D0,hl+:#ECEFF4,border:#4C566A,prompt:#88C0D0,pointer:#88C0D0,marker:#8FBCBB,info:#81A1C1,spinner:#88C0D0,header:#D8DEE9 ${FZF_DEFAULT_OPTS:-}"
+export FZF_DEFAULT_OPTS="--color=fg:#D8DEE9,bg:-1,fg+:#ECEFF4,bg+:#434C5E,hl:#88C0D0,hl+:#ECEFF4,border:#4C566A,prompt:#88C0D0,pointer:#88C0D0,marker:#8FBCBB,info:#81A1C1,spinner:#88C0D0,header:#D8DEE9 ${FZF_DEFAULT_OPTS:-}"
 eval "$(fzf --bash)"
 
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"

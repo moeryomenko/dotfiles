@@ -10,7 +10,7 @@ default_theme: custom
 custom_theme:
   base: macchiato
   is_dark: true
-  bg: "#2E3440"
+  bg: "default"
   fg: "#D8DEE9"
   accent: "#88C0D0"
   on_accent: "#2E3440"
