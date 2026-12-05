@@ -15,3 +15,22 @@ panes:
 
 dashboard:
   close_on_jump: false
+
+theme:
+  mode: dark
+  custom:
+    current_row_bg: "#3B4252"
+    highlight_row_bg: "#434C5E"
+    current_worktree_fg: "#ECEFF4"
+    dimmed: "#D8DEE9"
+    text: "#D8DEE9"
+    border: "#4C566A"
+    help_border: "#88C0D0"
+    help_muted: "#D8DEE9"
+    header: "#ECEFF4"
+    keycap: "#D8DEE9"
+    info: "#D8DEE9"
+    success: "#E5E9F0"
+    warning: "#ECEFF4"
+    danger: "#D8DEE9"
+    accent: "#88C0D0"

@@ -1,3 +1,15 @@
+palette = "nord_frost"
+
+[palettes.nord_frost]
+black = "#2E3440"
+white = "#D8DEE9"
+red = "#ECEFF4"
+green = "#8FBCBB"
+yellow = "#81A1C1"
+blue = "#81A1C1"
+purple = "#88C0D0"
+cyan = "#88C0D0"
+
 [aws]
 symbol = "  "
 

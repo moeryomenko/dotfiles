@@ -1,0 +1,23 @@
+# Polar Night surfaces and Frost accents from the TUI palette guide.
+palette = 0=#4C566A
+palette = 1=#D8DEE9
+palette = 2=#8FBCBB
+palette = 3=#81A1C1
+palette = 4=#81A1C1
+palette = 5=#8FBCBB
+palette = 6=#88C0D0
+palette = 7=#D8DEE9
+palette = 8=#8793A7
+palette = 9=#ECEFF4
+palette = 10=#8FBCBB
+palette = 11=#81A1C1
+palette = 12=#81A1C1
+palette = 13=#8FBCBB
+palette = 14=#88C0D0
+palette = 15=#ECEFF4
+background = #2E3440
+foreground = #D8DEE9
+cursor-color = #88C0D0
+cursor-text = #2E3440
+selection-background = #434C5E
+selection-foreground = #ECEFF4
