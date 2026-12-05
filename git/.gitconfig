@@ -99,9 +99,14 @@
 [fetch]
 	prune = true
 [color "status"]
-	added = green
-	changed = cyan
-	untracked = magenta
+	added = "#A3BE8C"
+	changed = "#EBCB8B"
+	untracked = "#8793A7"
+	unmerged = "bold #ECEFF4 #413E46"
+[color "diff"]
+	oldMoved = "#B48EAD"
+	newMoved = "#B48EAD"
+	whitespace = "ul #EBCB8B"
 [protocol]
 	version = 2
 [filter "codex-config"]
