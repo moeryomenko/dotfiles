@@ -43,3 +43,10 @@ containers/.config/containers/systemd/registry.container
 
 # shellspec specs are not RSpec directories
 !git/tests/spec/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
