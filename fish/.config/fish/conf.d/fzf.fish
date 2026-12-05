@@ -3,6 +3,8 @@ if not status is-interactive && test "$CI" != true
     exit
 end
 
+set -gx FZF_DEFAULT_OPTS "--color=fg:#D8DEE9,bg:#2E3440,fg+:#ECEFF4,bg+:#434C5E,hl:#88C0D0,hl+:#ECEFF4,border:#4C566A,prompt:#88C0D0,pointer:#88C0D0,marker:#8FBCBB,info:#81A1C1,spinner:#88C0D0,header:#D8DEE9 $FZF_DEFAULT_OPTS"
+
 # Because of scoping rules, to capture the shell variables exactly as they are, we must read
 # them before even executing _fzf_search_variables. We use psub to store the
 # variables' info in temporary files and pass in the filenames as arguments.

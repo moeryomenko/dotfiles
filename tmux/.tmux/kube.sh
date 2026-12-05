@@ -37,5 +37,5 @@ if [ -n "$context" ]; then
     # can show/hide the entire section. Empty output = nothing displayed.
     # Include separators so the entire kube section (|  context:ns |)
     # atomically appears/disappears from the status bar.
-    echo "|#[fg=blue]  #[fg=default]${context}:${namespace:-default} "
+    echo "|#[fg=#88C0D0]  #[fg=default]${context}:${namespace:-default} "
 fi

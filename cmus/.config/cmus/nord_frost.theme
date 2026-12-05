@@ -1,0 +1,24 @@
+# ANSI 256 approximations of Polar Night, Snow Storm, and Frost.
+set color_cmdline_fg=253
+set color_cmdline_bg=236
+set color_separator=239
+set color_statusline_bg=237
+set color_statusline_fg=253
+set color_titleline_bg=237
+set color_titleline_fg=255
+set color_win_bg=236
+set color_win_fg=253
+set color_win_cur=116
+set color_win_dir=110
+set color_win_inactive_cur_sel_bg=237
+set color_win_inactive_cur_sel_fg=116
+set color_win_inactive_sel_bg=237
+set color_win_inactive_sel_fg=253
+set color_win_cur_sel_bg=238
+set color_win_cur_sel_fg=255
+set color_win_sel_bg=238
+set color_win_sel_fg=253
+set color_win_title_bg=237
+set color_win_title_fg=116
+set color_error=255
+set color_info=116

@@ -1,57 +1,57 @@
-# Copy to ~/.config/elio/theme.toml to use Elio's built-in default theme.
+# Polar Night surfaces and Frost accents.
 
 [palette]
-bg = "none"
-chrome = "none"
-chrome_alt = "none"
-chip_text = "#07080d"
-panel = "none"
-panel_alt = "none"
-surface = "none"
-elevated = "none"
-border = "#2c2e33"
-text = "#e0e2ea"
-muted = "#9b9ea4"
-accent = "#8cf8f7"
-accent_soft = "#16282a"
-accent_text = "#07080d"
-selected_bg = "#2c2e33"
-selected_border = "#8cf8f7"
-selection_bar = "#fce094"
-yank_bar = "#b3f6c0"
-cut_bar = "#ffc0b9"
-progress_bar = "#8cf8f7"
-grid_selection_band = "#1f2a2b"
-grid_yank_band = "#1f2a22"
-grid_cut_band = "#2a1f1f"
-sidebar_active = "#2c2e33"
-button_bg = "none"
-button_disabled_bg = "none"
-path_bg = "none"
+bg = "#2E3440"
+chrome = "#3B4252"
+chrome_alt = "#3B4252"
+chip_text = "#2E3440"
+panel = "#3B4252"
+panel_alt = "#3B4252"
+surface = "#3B4252"
+elevated = "#434C5E"
+border = "#4C566A"
+text = "#D8DEE9"
+muted = "#D8DEE9"
+accent = "#88C0D0"
+accent_soft = "#434C5E"
+accent_text = "#2E3440"
+selected_bg = "#434C5E"
+selected_border = "#88C0D0"
+selection_bar = "#88C0D0"
+yank_bar = "#8FBCBB"
+cut_bar = "#E5E9F0"
+progress_bar = "#88C0D0"
+grid_selection_band = "#434C5E"
+grid_yank_band = "#3B4252"
+grid_cut_band = "#3B4252"
+sidebar_active = "#434C5E"
+button_bg = "#3B4252"
+button_disabled_bg = "#2E3440"
+path_bg = "#2E3440"
 
 [preview.code]
-fg = "#e0e2ea"
-bg = "none"
-selection_bg = "#4f5258"
-selection_fg = "#eef1f8"
-caret = "#8cf8f7"
-line_highlight = "none"
-line_number = "#4f5258"
-comment = "#9b9ea4"
-string = "#b3f6c0"
-constant = "#fce094"
-keyword = "#ffcaff"
-function = "#a6dbff"
-type = "#a6dbff"
-parameter = "#fce094"
-tag = "#b3f6c0"
-operator = "#eef1f8"
-macro = "#fce094"
-invalid = "#ffc0b9"
+fg = "#D8DEE9"
+bg = "#2E3440"
+selection_bg = "#434C5E"
+selection_fg = "#ECEFF4"
+caret = "#88C0D0"
+line_highlight = "#2E3440"
+line_number = "#8793A7"
+comment = "#8793A7"
+string = "#8FBCBB"
+constant = "#8FBCBB"
+keyword = "#81A1C1"
+function = "#88C0D0"
+type = "#8FBCBB"
+parameter = "#D8DEE9"
+tag = "#8FBCBB"
+operator = "#81A1C1"
+macro = "#88C0D0"
+invalid = "#ECEFF4"
 
 [classes.directory]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [classes.symlink_directory]
 icon = ""
@@ -61,47 +61,47 @@ icon = "󰌺"
 
 [classes.code]
 icon = "󰆍"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [classes.config]
 icon = "󰒓"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [classes.document]
 icon = "󰈙"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [classes.license]
 icon = "󰿃"
-color = "#fce094"
+color = "#8FBCBB"
 
 [classes.image]
 icon = "󰋩"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [classes.audio]
 icon = "󰎆"
-color = "#fce094"
+color = "#8FBCBB"
 
 [classes.video]
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [classes.archive]
 icon = "󰀼"
-color = "#fce094"
+color = "#8FBCBB"
 
 [classes.font]
 icon = "󰛖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [classes.data]
 icon = "󰆼"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [classes.file]
 icon = "󰈔"
-color = "#e0e2ea"
+color = "#D8DEE9"
 
 [extensions.toml]
 class = "config"
@@ -116,1228 +116,1228 @@ class = "config"
 [extensions.json]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.jsonc]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.json5]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.csv]
 class = "data"
 icon = "󱎏"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.tsv]
 class = "data"
 icon = "󱎏"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.ipynb]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.o]
 class = "file"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.obj]
 class = "file"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.a]
 class = "file"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.lib]
 class = "file"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.so]
 class = "file"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.dylib]
 class = "file"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.dll]
 class = "file"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.wasm]
 class = "file"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.desktop]
 class = "config"
 icon = "󰍹"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.xcf]
 class = "image"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.pdf]
 class = "document"
 icon = "󰈙"
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [extensions.epub]
 class = "document"
 icon = "󱗖"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.mobi]
 class = "document"
 icon = "󱗖"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.azw3]
 class = "document"
 icon = "󱗖"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.ico]
 class = "image"
 icon = "󰋩"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.iso]
 class = "archive"
 icon = "󰗮"
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.rpm]
 class = "archive"
 icon = "󱄛"
-color = "#3a1f22"
+color = "#D8DEE9"
 
 [extensions.torrent]
 class = "data"
 icon = "󰍇"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.hash]
 class = "data"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.sha1]
 class = "data"
 icon = "󰈖"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.sha256]
 class = "data"
 icon = "󰈖"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.sha512]
 class = "data"
 icon = "󰈖"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.md5]
 class = "data"
 icon = "󰈖"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.log]
 class = "document"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.srt]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.vtt]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.ass]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.ssa]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.ttml]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.sbv]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.smi]
 class = "document"
 icon = "󰨖"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.keys]
 class = "config"
 icon = "󰌆"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.p12]
 class = "config"
 icon = "󰄤"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.pfx]
 class = "config"
 icon = "󰄤"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.pem]
 class = "config"
 icon = "󰄤"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.crt]
 class = "config"
 icon = "󰄤"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.cer]
 class = "config"
 icon = "󰄤"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.csr]
 class = "config"
 icon = "󰄤"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.key]
 class = "config"
 icon = "󰌆"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.deb]
 class = "archive"
 icon = ""
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [extensions.apk]
 class = "archive"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.aab]
 class = "archive"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [extensions.apkg]
 class = "archive"
 icon = "󰘸"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.zst]
 class = "archive"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.zest]
 class = "archive"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.appimage]
 class = "archive"
 icon = "󰏗"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.exe]
 class = "file"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.jar]
 class = "archive"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.mjs]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.cjs]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.mts]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.cts]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.lock]
 class = "data"
 icon = "󰈡"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.rs]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.ts]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.tsx]
 class = "code"
 icon = "󰜈"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [extensions.js]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.jsx]
 class = "code"
 icon = "󰜈"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [extensions.py]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.go]
 class = "code"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [extensions.sh]
 class = "code"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.bash]
 class = "code"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.zsh]
 class = "code"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.fish]
 class = "code"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.c]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.cpp]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.cocci]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.h]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.hpp]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.java]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.lua]
 class = "code"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.php]
 class = "code"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.rb]
 class = "code"
 icon = ""
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [extensions.swift]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.kt]
 class = "code"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.vue]
 class = "code"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.svelte]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.astro]
 class = "code"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.html]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.htm]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.xml]
 class = "code"
 icon = "󰗀"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.xsd]
 class = "code"
 icon = "󰗀"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.xsl]
 class = "code"
 icon = "󰗀"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.xslt]
 class = "code"
 icon = "󰗀"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.css]
 class = "code"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [extensions.scss]
 class = "code"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [extensions.md]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.markdown]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.mdown]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.mkd]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.mdx]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.qmd]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.txt]
 class = "document"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [extensions.tex]
 class = "document"
 icon = ""
-color = "#2a3a26"
+color = "#D8DEE9"
 
 [extensions.ltx]
 class = "document"
 icon = ""
-color = "#2a3a26"
+color = "#D8DEE9"
 
 [extensions.sty]
 class = "document"
 icon = ""
-color = "#2a3a26"
+color = "#D8DEE9"
 
 [extensions.cls]
 class = "document"
 icon = ""
-color = "#2a3a26"
+color = "#D8DEE9"
 
 [extensions.bib]
 class = "document"
 icon = "󱉟"
-color = "#fce094"
+color = "#8FBCBB"
 
 [extensions.sql]
 class = "data"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [extensions.nix]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [extensions.dart]
 class = "code"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [extensions.zig]
 class = "code"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."Cargo.lock"]
 class = "data"
 icon = "󰈡"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."package.json"]
 class = "config"
 icon = "󰏗"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."package-lock.json"]
 class = "data"
 icon = "󰈡"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."tsconfig.json"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."angular.json"]
 class = "config"
 icon = "󰚲"
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [files."ng-package.json"]
 class = "config"
 icon = "󰚲"
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [files."Dockerfile"]
 class = "config"
 icon = "󰡨"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."compose.yml"]
 class = "config"
 icon = "󰡨"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."compose.yaml"]
 class = "config"
 icon = "󰡨"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."docker-compose.yml"]
 class = "config"
 icon = "󰡨"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."docker-compose.yaml"]
 class = "config"
 icon = "󰡨"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."README.md"]
 class = "document"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."AUTHORS"]
 class = "document"
 icon = "󰭘"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."AUTHORS.md"]
 class = "document"
 icon = "󰭘"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."AUTHORS.txt"]
 class = "document"
 icon = "󰭘"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."CONTRIBUTORS"]
 class = "document"
 icon = "󰭘"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."CONTRIBUTORS.md"]
 class = "document"
 icon = "󰭘"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".gitignore"]
 class = "config"
 icon = "󰊢"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".gitkeep"]
 class = "config"
 icon = "󰊢"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".env"]
 class = "config"
 icon = "󰒓"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files.".npmrc"]
 class = "config"
 icon = ""
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [files.".yarnrc.yml"]
 class = "config"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."pnpm-lock.yaml"]
 class = "data"
 icon = "󰈡"
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."yarn.lock"]
 class = "data"
 icon = "󰈡"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."bun.lock"]
 class = "data"
 icon = "󰈡"
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."bun.lockb"]
 class = "data"
 icon = "󰈡"
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."pnpm-workspace.yaml"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."biome.json"]
 class = "config"
 icon = "󰏗"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."turbo.json"]
 class = "config"
 icon = "󰐷"
-color = "#9b9ea4"
+color = "#8793A7"
 
 [files."deno.json"]
 class = "config"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."deno.jsonc"]
 class = "config"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."poetry.lock"]
 class = "data"
 icon = "󰈡"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."requirements.txt"]
 class = "document"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."go.mod"]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."go.sum"]
 class = "data"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."vite.config.ts"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."vite.config.js"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."vite.config.mjs"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."vite.config.mts"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."tailwind.config.ts"]
 class = "config"
 icon = "󱏿"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."tailwind.config.js"]
 class = "config"
 icon = "󱏿"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."tailwind.config.mjs"]
 class = "config"
 icon = "󱏿"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."eslint.config.js"]
 class = "config"
 icon = "󰱺"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."eslint.config.mjs"]
 class = "config"
 icon = "󰱺"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."eslint.config.ts"]
 class = "config"
 icon = "󰱺"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."prettier.config.js"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."prettier.config.mjs"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."prettier.config.ts"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files."postcss.config.js"]
 class = "config"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."postcss.config.cjs"]
 class = "config"
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [files."jest.config.js"]
 class = "config"
 icon = "󰙨"
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."jest.config.ts"]
 class = "config"
 icon = "󰙨"
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."vitest.config.ts"]
 class = "config"
 icon = "󰙨"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."vitest.config.js"]
 class = "config"
 icon = "󰙨"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."svelte.config.js"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."astro.config.mjs"]
 class = "config"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [files."nuxt.config.ts"]
 class = "config"
 icon = "󱄆"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."nuxt.config.js"]
 class = "config"
 icon = "󱄆"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files.".prettierrc"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".prettierignore"]
 class = "config"
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".editorconfig"]
 class = "config"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [files."Makefile"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."GNUmakefile"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."BSDmakefile"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."Kyuafile"]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."PKGBUILD"]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."justfile"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."flake.nix"]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files.".dockerignore"]
 class = "config"
 icon = "󰡨"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files.".gitattributes"]
 class = "config"
 icon = "󰊢"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".gitmodules"]
 class = "config"
 icon = "󰊢"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [files.".node-version"]
 class = "config"
 icon = "󰏗"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files.".nvmrc"]
 class = "config"
 icon = "󰏗"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files.".python-version"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."Pipfile"]
 class = "config"
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [files."Pipfile.lock"]
 class = "data"
 icon = "󰈡"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."uv.lock"]
 class = "data"
 icon = "󰈡"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."go.work"]
 class = "config"
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [files."go.work.sum"]
 class = "data"
 icon = ""
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [files."next.config.js"]
 class = "config"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [files."next.config.ts"]
 class = "config"
 icon = ""
-color = "#9b9ea4"
+color = "#8793A7"
 
 [directories.".git"]
 icon = "󰊢"
-color = "#9b9ea4"
+color = "#8793A7"
 
 [directories.".config"]
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories.".github"]
 icon = "󰊤"
-color = "#9b9ea4"
+color = "#8793A7"
 
 [directories.".vscode"]
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories.".idea"]
 icon = ""
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories.".cargo"]
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories.".ssh"]
 icon = "󰢬"
-color = "#9b9ea4"
+color = "#8793A7"
 
 [directories.".cache"]
 icon = "󰪺"
-color = "#9b9ea4"
+color = "#8793A7"
 
 [directories.".npm"]
 icon = "󰏗"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [directories.".yarn"]
 icon = ""
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories.".pnpm-store"]
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories.".venv"]
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories."venv"]
 icon = ""
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories."node_modules"]
 icon = "󰏗"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."tests"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."test"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."__tests__"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."scripts"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."build"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."dist"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories.".next"]
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories.".nuxt"]
 icon = "󱄆"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories.".svelte-kit"]
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories.".astro"]
 icon = ""
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories.".angular"]
 icon = "󰚲"
-color = "#ffc0b9"
+color = "#D8DEE9"
 
 [directories."public"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."Public"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."publico"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."Publico"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."público"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."Público"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."pictures"]
 icon = "󰉏"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories."Pictures"]
 icon = "󰉏"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories."imagenes"]
 icon = "󰉏"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories."Imagenes"]
 icon = "󰉏"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories."imágenes"]
 icon = "󰉏"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories."Imágenes"]
 icon = "󰉏"
-color = "#8cf8f7"
+color = "#88C0D0"
 
 [directories."documents"]
 icon = "󰲃"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [directories."Documents"]
 icon = "󰲃"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [directories."documentos"]
 icon = "󰲃"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [directories."Documentos"]
 icon = "󰲃"
-color = "#b3f6c0"
+color = "#8FBCBB"
 
 [directories."downloads"]
 icon = "󰉍"
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories."Downloads"]
 icon = "󰉍"
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories."descargas"]
 icon = "󰉍"
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories."Descargas"]
 icon = "󰉍"
-color = "#fce094"
+color = "#8FBCBB"
 
 [directories."music"]
 icon = "󱍙"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."Music"]
 icon = "󱍙"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."musica"]
 icon = "󱍙"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."Musica"]
 icon = "󱍙"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."música"]
 icon = "󱍙"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."Música"]
 icon = "󱍙"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."videos"]
 icon = "󰕧"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."Videos"]
 icon = "󰕧"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."vídeos"]
 icon = "󰕧"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."Vídeos"]
 icon = "󰕧"
-color = "#ffcaff"
+color = "#81A1C1"
 
 [directories."desktop"]
 icon = "󰍹"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."Desktop"]
 icon = "󰍹"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."escritorio"]
 icon = "󰍹"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."Escritorio"]
 icon = "󰍹"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."assets"]
 icon = "󰉏"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."coverage"]
 icon = "󰙨"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."tmp"]
 icon = "󰪺"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."temp"]
 icon = "󰪺"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."out"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."target"]
 icon = "󱧽"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."bin"]
 icon = "󱁿"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."lib"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."vendor"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."src"]
 icon = "󰉋"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."config"]
 icon = "󱁿"
-color = "#a6dbff"
+color = "#88C0D0"
 
 [directories."docs"]
 icon = "󱧷"
-color = "#a6dbff"
+color = "#88C0D0"

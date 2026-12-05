@@ -1,0 +1,62 @@
+inherits = "nord"
+
+"constant" = { fg = "nord7", modifiers = ["bold"] }
+"constant.builtin.boolean" = { fg = "nord9", modifiers = ["bold"] }
+"constant.builtin.character" = "nord7"
+"constant.character.escape" = "nord9"
+"constant.numeric" = "nord7"
+"function.builtin" = "nord8"
+"function.macro" = "nord8"
+"function.special" = "nord8"
+"keyword.control" = { fg = "nord9", modifiers = ["bold"] }
+"keyword.control.conditional" = { fg = "nord9", modifiers = ["bold"] }
+"keyword.control.exception" = { fg = "nord9", modifiers = ["bold"] }
+"keyword.control.repeat" = { fg = "nord9", modifiers = ["bold"] }
+"keyword.return" = { fg = "nord9", modifiers = ["bold"] }
+"string" = "nord7"
+"string.escape" = "nord9"
+"string.regex" = "nord7"
+"string.special" = "nord7"
+"type.interface" = { fg = "nord7", modifiers = ["italic"] }
+"variable.parameter" = "nord4"
+"punctuation" = "nord4"
+"punctuation.bracket" = "nord4"
+"punctuation.delimiter" = "nord4"
+"attribute" = { fg = "nord9", modifiers = ["italic"] }
+"comment" = { fg = "muted", modifiers = ["italic"] }
+
+"diagnostic" = { underline = { color = "nord9", style = "curl" } }
+"diagnostic.error" = { underline = { color = "nord4", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "nord7", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "nord9", style = "curl" } }
+"error" = "nord4"
+"hint" = "nord7"
+"warning" = "nord9"
+"diff.delta" = "nord9"
+"diff.minus" = "nord4"
+"diff.plus" = "nord7"
+"git.delta.moved" = "nord8"
+
+"ui.window" = "nord3"
+"ui.menu.selected" = { fg = "nord6", bg = "nord2", modifiers = ["bold"] }
+"ui.popup" = { fg = "nord4", bg = "nord2" }
+"ui.popup.info" = { fg = "nord4", bg = "nord2" }
+"ui.help" = { fg = "nord4", bg = "nord2" }
+"ui.text.focus" = { fg = "nord6", bg = "nord2", modifiers = ["bold"] }
+"ui.linenr" = "muted"
+"ui.cursor" = { fg = "nord0", bg = "nord8" }
+"ui.selection" = { fg = "nord4", bg = "nord2" }
+"ui.highlight" = { fg = "nord6", bg = "nord2" }
+"ui.statusline" = { fg = "nord4", bg = "nord1" }
+"ui.statusline.inactive" = { fg = "nord4", bg = "nord1" }
+"ui.statusline.insert" = { fg = "nord8", bg = "nord1", modifiers = ["bold"] }
+"ui.statusline.normal" = { fg = "nord4", bg = "nord1", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "nord7", bg = "nord1", modifiers = ["bold"] }
+"ui.virtual.inlay-hint" = { fg = "muted", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "nord8", modifiers = ["bold"] }
+"ui.debug.active" = "nord8"
+"ui.debug.breakpoint" = "nord9"
+"markup.heading" = { fg = "nord6", modifiers = ["bold"] }
+
+[palette]
+muted = "#8793A7"
