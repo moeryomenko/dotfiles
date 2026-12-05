@@ -59,8 +59,13 @@ impl TryFrom<RawEmail> for Contact {
 
 Deserialization validates syntax and shape, not authorization, semantic invariants, resource limits, or migration policy.
 
+## Compatibility tests
+
+When replacing a producer or consumer, keep golden serialized samples from the old implementation, deserialize them with the new one, and compare the new output for the same values. Test absent fields, unknown fields, enum tagging, numeric widths, and versioning. A round-trip through the new type is not evidence of wire compatibility with existing data.
+
 ## Load next
 
 - Public wire contracts: `api-design.md`
 - Domain invariants: `type-safety.md`
 - Error boundaries: `error-handling.md`
+- Legacy porting: `migration.md`

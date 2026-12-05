@@ -2,11 +2,15 @@
 
 Use unsafe only when a safe design cannot meet the requirement. Before writing it, state the safety invariant, identify who establishes and preserves it, and prefer a small safe wrapper that validates inputs at its boundary.
 
+## Crate-level policy
+
+Prefer `#![forbid(unsafe_code)]` at the crate root for a crate that has no FFI or other justified unsafe requirement. It makes an accidental unsafe block a compile error and documents the crate's safety posture. It constrains the crate where it is declared, not its dependencies or foreign code. A port that replaces legacy pointers and manual allocation should start from this policy and add a narrowly reviewed exception only when a safe design cannot meet the requirement.
+
 ## Scope and documentation
 
 Keep unsafe operations as narrow as practical and keep surrounding logic safe. A `// SAFETY:` explanation is valuable review documentation and can be enforced by a project policy such as `clippy::undocumented_unsafe_blocks`; it is not itself a language requirement.
 
-An `unsafe fn` documents obligations placed on its caller with a `# Safety` section. In Rust 2024, `unsafe_op_in_unsafe_fn` requires unsafe operations inside an `unsafe fn` to remain in explicit `unsafe {}` blocks; it does not require a particular comment format.
+An `unsafe fn` documents obligations placed on its caller with a `# Safety` section. In Rust 2024, `unsafe_op_in_unsafe_fn` warns by default when unsafe operations inside an `unsafe fn` are not wrapped in explicit `unsafe {}` blocks; it does not require a particular comment format.
 
 ```rust
 /// # Safety
@@ -51,3 +55,4 @@ Run Miri as an additional supported test target when it can exercise the relevan
 - Type/lifetime invariants: `type-safety.md`, `type-driven.md`
 - Resource destruction: `lifecycle.md`
 - Lint policy: `linting.md`
+- Legacy porting policy: `migration.md`

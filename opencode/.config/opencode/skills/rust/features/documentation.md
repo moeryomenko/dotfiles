@@ -40,8 +40,13 @@ pub struct Client;
 
 Use README inclusion only when the README is appropriate crate API documentation and the path works for the crate layout. Package metadata, repository links, license, categories, MSRV, and examples are publication decisions; keep them accurate rather than copying a generic template.
 
+## Contracts that types do not express
+
+Document units, coordinate frames, valid ranges, rounding and numerical tolerance, ordering, and known divergences. For a port, record intentional behavior changes and the legacy behavior they replace. A runnable doctest is useful for a stable example; show setup and expected output without hiding the essential call.
+
 ## Load next
 
 - Documentation tests: `testing.md`
 - Unsafe contracts: `unsafe.md`
 - Public API design: `api-design.md`
+- Porting behavior: `migration.md`

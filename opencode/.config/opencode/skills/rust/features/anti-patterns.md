@@ -30,8 +30,13 @@ Avoid optimizing from folklore. Reuse buffers, avoid intermediate collections, o
 
 Use enums or newtypes when they represent a meaningful closed set or distinction. A string is appropriate when the domain is intentionally open-ended or interoperates with external text.
 
+## Porting
+
+Do not transliterate the legacy program line by line; it preserves accidental complexity and often forces unsafe or shared mutable state. Do not reach for `unsafe` to silence the borrow checker, and do not claim a speedup without the same workload, release profile, and hardware. A port is not complete when it compiles: keep the legacy oracle, differential tests, and documented divergences until parity is demonstrated.
+
 ## Load next
 
 - Error boundaries: `error-handling.md`
 - Ownership and locks: `ownership.md`, `async.md`
 - Measured optimization: `performance.md`, `optimization.md`
+- Porting workflow: `migration.md`

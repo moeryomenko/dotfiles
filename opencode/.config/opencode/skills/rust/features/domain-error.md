@@ -44,8 +44,13 @@ fn status(error: &PaymentError) -> u16 {
 
 Do not expose internal sources or sensitive context to untrusted clients. Keep typed errors where a library caller needs matching or recovery; an executable can convert to an ergonomic reporting error at its top-level boundary.
 
+## Porting error behavior
+
+Preserve externally observed error categories, status codes, exit codes, and retry semantics until a deliberate change is agreed. Map legacy codes into typed variants at the boundary, and keep a compatibility test for responses clients depend on. If the port improves an error contract, document the change and its migration impact.
+
 ## Load next
 
 - General propagation and context: `error-handling.md`
 - Async cancellation: `async.md`
 - Observability: `observability.md`
+- Legacy porting: `migration.md`

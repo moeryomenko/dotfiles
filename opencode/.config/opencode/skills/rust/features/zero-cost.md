@@ -27,7 +27,7 @@ fn run_dynamic(processor: &dyn Processor, input: &str) -> String {
 }
 ```
 
-Trait objects require a dyn-compatible trait. For owned trait objects use `Box<dyn Trait>` (not `Box<dyn Trait>` as a substitute for a known concrete type); other owners such as `Arc<dyn Trait + Send + Sync>` can fit different sharing constraints.
+Trait objects require a dyn-compatible trait. Use `Box<dyn Trait>` for owned runtime polymorphism when a generic or known concrete type would not express the requirement; other owners such as `Arc<dyn Trait + Send + Sync>` can fit different sharing constraints.
 
 ## `impl Trait`
 
@@ -38,3 +38,4 @@ Argument-position `impl Trait` is syntactic sugar for a generic parameter. Retur
 - Dyn compatibility rules: `traits.md`
 - Closure representation: `closures.md`
 - Profiling and optimizer decisions: `performance.md`, `optimization.md`
+- Legacy porting: `migration.md`

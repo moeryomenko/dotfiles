@@ -34,8 +34,15 @@ Choose a hash algorithm from throughput, key distribution, attack surface, repro
 
 Use `std::hint::black_box` to help keep benchmark inputs and outputs observable, while recognizing that it does not make a benchmark realistic. Benchmark enough work to reduce timer noise, prevent setup from dominating, and inspect profiles/flamegraphs before making invasive changes.
 
+## Staged measurement
+
+For a rewrite or optimization program, measure each stage against the same workload, target, and hardware: legacy baseline, idiomatic implementation, data-oriented layout, and compiler/PGO build. Record wall time, throughput, peak memory, allocation count, and code size as applicable. A stage that improves one metric can regress another; report the tradeoff rather than a single speedup number.
+
+Keep benchmark inputs deterministic where the workload allows it, and use multiple seeds or input sizes to avoid tuning to one case. Compare release builds with the same feature set; debug builds are for diagnosis, not performance claims.
+
 ## Load next
 
 - Compiler and target settings: `optimization.md`
 - Memory and buffer ownership: `memory.md`
 - Collection tradeoffs: `collections.md`
+- Porting workflow: `migration.md`

@@ -27,6 +27,12 @@ Reuse an allocation with `clear`, `clone_from`, or a caller-owned buffer when ow
 
 Select narrower integer types only when their range, alignment, serialization, and interoperability remain correct. Inspect actual type layout when it matters; do not infer it from source shape.
 
+## Data layout and hot loops
+
+Array-of-structs (AoS) is the default for record-oriented code. Struct-of-arrays (SoA) can improve cache use and auto-vectorization for column-oriented loops that touch a few fields across many records; it can hurt per-record access, mutation, and API clarity. Choose from the access pattern and measure both layouts when the loop is hot.
+
+A preallocated workspace or arena can remove per-iteration allocation and improve locality, but it changes ownership and peak-memory behavior. Keep it scoped to the operation, and do not trade a clear allocator call for a global buffer without measurement.
+
 ## Zero-copy and sharing
 
 Borrowed slices, `Cow`, `bytes::Bytes`, and reference-counted buffers can reduce copying when lifetimes and ownership match the pipeline. They can also retain large backing allocations or complicate APIs. Choose them from observed data flow, not as a default.
@@ -48,3 +54,4 @@ write!(&mut output, "value: {}", 42).expect("writing to String cannot fail");
 - Collection selection: `collections.md`
 - Measured runtime behavior: `performance.md`, `optimization.md`
 - Cleanup/lifetime tradeoffs: `lifecycle.md`
+- Staged porting: `migration.md`

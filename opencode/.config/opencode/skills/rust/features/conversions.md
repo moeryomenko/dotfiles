@@ -41,3 +41,4 @@ Avoid lossy `as` casts at external or numeric boundaries. Use checked/explicit c
 - Error representation: `error-handling.md`
 - Public conversion APIs: `api-design.md`
 - Numeric casts: `numeric.md`
+- Legacy porting: `migration.md`

@@ -22,6 +22,18 @@ proptest! {
 
 Test error results and externally visible diagnostics where they are contractual, not incidental wording. `#[should_panic]` suits a narrow intentional panic contract; explicit `catch_unwind` or result assertions are often clearer for behavior under test.
 
+## Differential and parity tests
+
+When replacing an existing implementation, keep the old one as an oracle until the new one passes. Run both over the same deterministic corpus or seeds and compare:
+
+- exact output, ordering, and exit or error behavior for discrete results;
+- floating-point values within a documented absolute and relative tolerance;
+- serialized forms when compatibility matters.
+
+Keep every failing seed as a regression case. Root-cause a divergence before changing the tolerance; an epsilon that hides a logic difference is not parity. For nondeterministic systems, control the seed, clock, scheduling, and iteration order, or compare invariants rather than exact traces.
+
+Coverage (for example, 95% branch coverage) can be a project gate, but it does not replace contract, error-path, or differential tests.
+
 ## Async and concurrency
 
 Use the runtime's test support when the production API requires it, but do not hide timeout, cancellation, or task-cleanup behavior. Join spawned tasks when their output, panic, or cleanup matters.
@@ -37,3 +49,4 @@ Benchmark representative workloads separately from correctness tests. Snapshot t
 - Executable examples: `documentation.md`
 - Async coordination: `async.md`
 - Numerical comparison policy: `numeric.md`
+- Migration verification: `migration.md`

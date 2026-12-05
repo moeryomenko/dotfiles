@@ -37,9 +37,14 @@ Derive or implement traits such as `Debug`, `Clone`, `Eq`, `Hash`, and `Default`
 
 Preserve source, behavioral, serialization, and error-handling compatibility unless the release intentionally permits a break. Model optional integrations as features only when the dependency and API shape are actually optional; verify feature names and dependency configuration in `Cargo.toml`.
 
+## Porting APIs
+
+Reshape call sites around Rust ownership and result types instead of mirroring legacy signatures. Replace out-parameters with returned values, boolean mode flags with enums or a builder, and mutable globals with explicit state. Preserve observable behavior at the boundary until the port is verified; internal call-site churn is acceptable, external compatibility is a separate decision.
+
 ## Load next
 
 - Type distinctions and representation: `type-safety.md`, `type-driven.md`
 - Conversion details: `conversions.md`
 - Serialization contracts: `serde.md`
 - Error contracts: `error-handling.md`
+- Legacy porting: `migration.md`

@@ -31,6 +31,12 @@ fn approx_eq(a: f64, b: f64, absolute: f64, relative: f64) -> bool {
 
 Use `total_cmp` when a total order is needed, such as sorting `f64` values; it is not an approximate-equality operation.
 
+## Determinism and parity
+
+Reproducible numerical results require more than the same formula. Fix or record the PRNG and seed, summation and reduction order, thread scheduling, and any fused multiply-add or extended-precision behavior. `f32` and `f64` accumulate error differently; promote an accumulator only when the required precision justifies the cost.
+
+When comparing an old and new implementation, define tolerance per output: absolute near zero, relative across magnitudes, and explicit NaN, infinity, and signed-zero handling. For iterative or chaotic systems, compare early steps separately from long-horizon drift. Do not widen epsilon until a divergence is understood.
+
 ## Domain types
 
 Use `NonZero*` types when zero is invalid and their API benefits fit the type. For money, measurements, timestamps, and protocol fields, select a representation with the required scale, range, serialization, and rounding behavior.
@@ -40,3 +46,4 @@ Use `NonZero*` types when zero is invalid and their API benefits fit the type. F
 - Conversion boundaries: `conversions.md`
 - Domain-specific financial representation: `../domain-fintech/SKILL.md`
 - Newtypes/invariants: `type-safety.md`
+- Porting and differential tests: `migration.md`, `testing.md`

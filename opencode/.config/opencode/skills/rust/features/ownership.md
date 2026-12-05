@@ -7,14 +7,18 @@ Start from the API boundary: does this operation borrow, consume, retain, mutate
 Accept `&str`, `&[T]`, or `&T` when the operation only needs to inspect data. These are references and deref coercions—not conversions of owned values themselves:
 
 ```rust
-fn summarize(name: &str, values: &[i64]) -> i64 {
-    println!("{name}");
+fn name_len(name: &str) -> usize {
+    name.len()
+}
+
+fn sum(values: &[i64]) -> i64 {
     values.iter().sum()
 }
 
 let name = String::from("daily");
 let values = vec![2, 3, 5];
-assert_eq!(summarize(&name, &values), 10);
+assert_eq!(name_len(&name), 5);
+assert_eq!(sum(&values), 10);
 ```
 
 Clone when the receiving side must own an independent value, when a value outlives its lender, or when the clone is the clearest semantic operation. `Clone` can be allocation-free for some types and can allocate for others; measure material hot paths rather than assuming either outcome.
@@ -60,3 +64,4 @@ Rely on elision where the relationship is clear. Write an explicit lifetime only
 - Cross-thread semantics: `concurrency.md`
 - Common ownership diagnostics: `patterns/ownership/common-errors.md`
 - Allocation/layout tradeoffs: `memory.md`
+- Legacy porting: `migration.md`

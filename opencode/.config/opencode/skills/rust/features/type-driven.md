@@ -104,3 +104,4 @@ Sealing restricts extension and should be a deliberate compatibility choice, not
 - Public API compatibility: `api-design.md`
 - Trait-object limits: `traits.md`
 - Lifetime/unsafe invariants: `unsafe.md`
+- Legacy porting: `migration.md`

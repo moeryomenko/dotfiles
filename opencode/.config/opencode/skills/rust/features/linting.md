@@ -4,6 +4,8 @@ Treat linting as repository policy. Start with the crate's existing toolchain, M
 
 Run `cargo fmt --check`, `cargo clippy --all-targets` with the repository's selected feature matrix, and tests as appropriate. Do not blanket-enable every restriction lint without an ownership and remediation policy.
 
+For a port, treat the existing lint baseline as a gate: do not suppress a warning merely to reach parity. Fix it or record a justified exception with an owner.
+
 ## Workspace lints
 
 Define shared lint policy at the workspace root and opt member crates into it:
