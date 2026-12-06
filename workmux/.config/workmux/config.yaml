@@ -1,5 +1,5 @@
 nerdfont: true # Enable nerdfont icons (prompted on first run)
-agent: opencode
+agent: codex
 
 mode: window # One tmux window per worktree in the current session
 base_branch: auto # Branch tasks from the detected main branch
