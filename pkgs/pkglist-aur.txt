@@ -8,5 +8,7 @@
 revdiff
 # Unified kernel image generator for dracut
 dracut-ukify
+# Screenshots, screen recording, OCR and QR for Wayland
+screepy
 # Dynamic island for Hyprland
 tide-island

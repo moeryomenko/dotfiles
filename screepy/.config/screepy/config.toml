@@ -1,0 +1,12 @@
+# screepy -- screenshots, recordings, OCR and QR on Wayland.
+# Every key is optional; the daemon reloads this file when it changes.
+# Reference: man screepy or https://erencanucarr.github.io/screepy/#config
+
+# Keep the previous HyprCapture and wl-screenrec output locations.
+[folders]
+pictures = "screenshots"
+videos = "screencast"
+
+[video]
+fps = 60
+quality = 20

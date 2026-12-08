@@ -108,16 +108,12 @@ hyprsunset             # blue light filter (hyprland/lua/autostart.lua)
 # ================================================================
 # WAYLAND UTILITIES
 # ================================================================
-wofi                   # menu picker (screen recording and power menu)
+wofi                   # menu picker (power menu)
 mako                   # notification daemon (hyprland/lua/autostart.lua, mako/ config)
 wl-clipboard           # clipboard (hyprland autostart wl-paste, tmux.conf wl-copy)
 cliphist               # clipboard history (hyprland autostart cliphist)
 swaybg                 # wallpaper setter (hyprland autostart wallpaper.sh, sway/bin)
-slurp                  # region selector (hyprland/bin/screen-record.sh)
-qt6-base               # Qt6 runtime (HyprCapture UI helper)
-layer-shell-qt         # layer-shell overlay (HyprCapture UI helper)
-nlohmann-json          # JSON headers (HyprCapture plugin build via hyprpm)
-opencv                 # OpenCV headers (HyprCapture plugin build via hyprpm)
+wf-recorder            # screen recording and GIF backend (screepy)
 xdg-desktop-portal-hyprland # xdg portal (hyprland/bin/xdg-portal.sh)
 xdg-desktop-portal-gtk # xdg portal GTK backend (hyprland-portals.conf)
 

@@ -10,4 +10,11 @@ hl.window_rule({
 	scrolling_width = 0.25,
 })
 
+-- screepy capture overlay: show without an opening animation
+hl.layer_rule({
+	name = "screepy",
+	match = { namespace = "^screepy" },
+	no_anim = true,
+})
+
 hl.workspace_rule({ workspace = "w[1-10]" })
