@@ -75,6 +75,8 @@ cursor-line = "warning"
 # <space>J opens the JSON object under the cursor in fx. The helper script
 # refuses files that are not .jsonl.
 [keys.normal.space]
+# <space>m opens the current file in the Markdown terminal viewer.
+m = ":sh ~/.config/helix/bin/mdd-current.sh '%{buffer_name}'"
 J = ":sh ~/.config/helix/bin/jsonl-fx-popup.sh '%{buffer_name}' %{cursor_line}"
 
 [keys.select]
