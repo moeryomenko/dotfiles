@@ -50,3 +50,4 @@ containers/.config/containers/systemd/registry.container
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+gpg/.gnupg/public-keys.d/
