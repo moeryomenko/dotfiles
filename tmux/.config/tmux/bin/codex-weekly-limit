@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Print the cached Codex weekly limit and refresh it in the background."""
+
+import fcntl
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+CACHE_FILE = CACHE_DIR / "codex-weekly-limit.json"
+LOCK_FILE = CACHE_DIR / "codex-weekly-limit.lock"
+CACHE_SECONDS = 120
+
+
+def read_limit():
+    try:
+        value = json.loads(CACHE_FILE.read_text())
+        remaining = value.get("remaining")
+        if isinstance(remaining, int) and 0 <= remaining <= 100:
+            print(f"Codex {remaining}%")
+            return value.get("updated", 0)
+    except (OSError, ValueError, TypeError):
+        pass
+    return 0
+
+
+def request_limits():
+    process = subprocess.Popen(
+        ["codex", "app-server", "--listen", "stdio://"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+
+    def send(message):
+        process.stdin.write(json.dumps(message) + "\n")
+        process.stdin.flush()
+
+    def response(request_id):
+        while True:
+            line = process.stdout.readline()
+            if not line:
+                raise RuntimeError("Codex app-server closed before responding")
+            message = json.loads(line)
+            if message.get("id") == request_id:
+                if "error" in message:
+                    raise RuntimeError("Codex app-server request failed")
+                return message["result"]
+
+    try:
+        send(
+            {
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "clientInfo": {"name": "tmux-weekly-limit", "version": "1"}
+                },
+            }
+        )
+        response(1)
+        send({"method": "initialized", "params": {}})
+        send(
+            {
+                "id": 2,
+                "method": "account/rateLimits/read",
+                "params": {"excludeResetCreditDetails": True},
+            }
+        )
+        return response(2)
+    finally:
+        process.terminate()
+        process.wait(timeout=2)
+
+
+def refresh():
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    with LOCK_FILE.open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+
+        try:
+            data = request_limits()
+            snapshots = data.get("rateLimitsByLimitId") or {}
+            snapshot = snapshots.get("codex") or data.get("rateLimits") or {}
+            windows = [snapshot.get("primary"), snapshot.get("secondary")]
+            weekly = next(
+                (
+                    window
+                    for window in windows
+                    if window
+                    and (window.get("windowDurationMins") or 0) >= 10000
+                ),
+                None,
+            )
+            if not weekly:
+                return
+
+            result = {
+                "remaining": max(0, 100 - weekly["usedPercent"]),
+                "updated": int(time.time()),
+            }
+            fd, temp_path = tempfile.mkstemp(dir=CACHE_DIR, prefix="codex-weekly-")
+            try:
+                with os.fdopen(fd, "w") as temp_file:
+                    json.dump(result, temp_file)
+                os.replace(temp_path, CACHE_FILE)
+            finally:
+                try:
+                    os.unlink(temp_path)
+                except FileNotFoundError:
+                    pass
+        except (OSError, RuntimeError, subprocess.SubprocessError, ValueError, KeyError):
+            return
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--refresh":
+        refresh()
+    else:
+        updated = read_limit()
+        if time.time() - updated >= CACHE_SECONDS:
+            subprocess.Popen(
+                [sys.executable, __file__, "--refresh"],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
