@@ -16,9 +16,31 @@ CACHE_FILE = CACHE_DIR / "opencode-limits.json"
 LOCK_FILE = CACHE_DIR / "opencode-limits.lock"
 CACHE_SECONDS = 60
 WINDOWS = (("rolling", "5h"), ("weekly", "1w"), ("monthly", "1m"))
+SERVICE_FILE = (
+    Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state"))
+    / "opencode"
+    / "service.json"
+)
+
+
+def server_running():
+    try:
+        value = json.loads(SERVICE_FILE.read_text())
+        if not isinstance(value, dict):
+            return False
+        pid = value.get("pid")
+        if not isinstance(pid, int) or pid <= 0:
+            return False
+        os.kill(pid, 0)
+        cmdline = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except (OSError, ValueError, TypeError):
+        return False
+    return b"opencode" in cmdline and b"serve" in cmdline
 
 
 def read_limits():
+    if not server_running():
+        return None
     try:
         value = json.loads(CACHE_FILE.read_text())
         windows = value.get("windows")
@@ -30,7 +52,10 @@ def read_limits():
             if not isinstance(remaining, int) or not 0 <= remaining <= 100:
                 return 0
             parts.append(f"{label}:{remaining}%")
-        print(f"OpenCode {' '.join(parts)}")
+        print(
+            f"#[fg=#D8DEE9,bg=#3B4252]| "
+            f"#[fg=#88C0D0,bg=#3B4252]OpenCode {' '.join(parts)} "
+        )
         updated = value.get("updated", 0)
         return updated if isinstance(updated, int) else 0
     except (OSError, ValueError, TypeError):
@@ -68,6 +93,8 @@ def request_limits():
 
 
 def refresh():
+    if not server_running():
+        return
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     with LOCK_FILE.open("w") as lock:
         try:
@@ -106,7 +133,7 @@ if __name__ == "__main__":
         refresh()
     else:
         updated = read_limits()
-        if time.time() - updated >= CACHE_SECONDS:
+        if updated is not None and time.time() - updated >= CACHE_SECONDS:
             subprocess.Popen(
                 [sys.executable, __file__, "--refresh"],
                 stdin=subprocess.DEVNULL,

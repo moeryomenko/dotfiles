@@ -15,14 +15,39 @@ CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
 CACHE_FILE = CACHE_DIR / "codex-weekly-limit.json"
 LOCK_FILE = CACHE_DIR / "codex-weekly-limit.lock"
 CACHE_SECONDS = 120
+DAEMON_PID_FILE = (
+    Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+    / "app-server-daemon"
+    / "daemon.pid"
+)
+
+
+def server_running():
+    try:
+        value = json.loads(DAEMON_PID_FILE.read_text())
+        if not isinstance(value, dict):
+            return False
+        pid = value.get("pid")
+        if not isinstance(pid, int) or pid <= 0:
+            return False
+        os.kill(pid, 0)
+        cmdline = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except (OSError, ValueError, TypeError):
+        return False
+    return b"codex" in cmdline and b"app-server" in cmdline
 
 
 def read_limit():
+    if not server_running():
+        return None
     try:
         value = json.loads(CACHE_FILE.read_text())
         remaining = value.get("remaining")
         if isinstance(remaining, int) and 0 <= remaining <= 100:
-            print(f"Codex {remaining}%")
+            print(
+                f"#[fg=#D8DEE9,bg=#3B4252]| "
+                f"#[fg=#88C0D0,bg=#3B4252]Codex {remaining}% "
+            )
             return value.get("updated", 0)
     except (OSError, ValueError, TypeError):
         pass
@@ -79,6 +104,8 @@ def request_limits():
 
 
 def refresh():
+    if not server_running():
+        return
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     with LOCK_FILE.open("w") as lock:
         try:
@@ -126,7 +153,7 @@ if __name__ == "__main__":
         refresh()
     else:
         updated = read_limit()
-        if time.time() - updated >= CACHE_SECONDS:
+        if updated is not None and time.time() - updated >= CACHE_SECONDS:
             subprocess.Popen(
                 [sys.executable, __file__, "--refresh"],
                 stdin=subprocess.DEVNULL,
