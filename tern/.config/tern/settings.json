@@ -1,0 +1,93 @@
+{
+  "theme": "Dark",
+  "theme_dark": "nord-frost",
+  "theme_light": "eucalyptus",
+  "copy_on_select": true,
+  "layout": "Studio",
+  "font_size": 16,
+  "ui_font_size": 15,
+  "font_family": "GoogleSansCode Nerd Font Mono",
+  "font_family_bold": "GoogleSansCode Nerd Font Mono",
+  "font_family_italic": "GoogleSansCode Nerd Font Mono",
+  "font_family_bold_italic": "GoogleSansCode Nerd Font Mono",
+  "padding_x": 0,
+  "padding_y": 0,
+  "code_font": "GoogleSansCode Nerd Font Mono",
+  "widgets": [
+    {
+      "id": "cwd"
+    },
+    {
+      "id": "git"
+    },
+    {
+      "id": "agents"
+    },
+    {
+      "id": "spacer"
+    },
+    {
+      "id": "network"
+    },
+    {
+      "id": "usage:openai-codex"
+    },
+    {
+      "id": "clock"
+    }
+  ],
+  "opacity": 80,
+  "prompt_style": "tern",
+  "renderer": "integrated",
+  "git": {
+    "path_tree": true
+  },
+  "agents": {
+    "auto_acp": true
+  },
+  "keybinds": {
+    "alt+c": "copy",
+    "alt+v": "paste",
+    "ctrl+b>-": "split_down",
+    "ctrl+b>0": "goto_tab:10",
+    "ctrl+b>1": "goto_tab:1",
+    "ctrl+b>2": "goto_tab:2",
+    "ctrl+b>3": "goto_tab:3",
+    "ctrl+b>4": "goto_tab:4",
+    "ctrl+b>5": "goto_tab:5",
+    "ctrl+b>6": "goto_tab:6",
+    "ctrl+b>7": "goto_tab:7",
+    "ctrl+b>8": "goto_tab:8",
+    "ctrl+b>9": "goto_tab:9",
+    "ctrl+b>alt+h": "move_tab_left",
+    "ctrl+b>alt+l": "move_tab_right",
+    "ctrl+b>b": "toggle_widget_bar",
+    "ctrl+b>ctrl+s": "plugin.tmux-compat.save",
+    "ctrl+b>e": "plugin.tmux-compat.edit_file",
+    "ctrl+b>f": "find_pane",
+    "ctrl+b>g": "plugin.tmux-compat.lazygit",
+    "ctrl+b>q": "close_pane",
+    "ctrl+b>r": "reload_config",
+    "ctrl+b>s": "plugin.tmux-compat.workspace",
+    "ctrl+b>shift+f": "plugin.tmux-compat.copy_path",
+    "ctrl+b>shift+h": "resize_split:left",
+    "ctrl+b>shift+j": "resize_split:down",
+    "ctrl+b>shift+k": "resize_split:up",
+    "ctrl+b>shift+l": "resize_split:right",
+    "ctrl+b>shift+r": "plugin.tmux-compat.rerun_all",
+    "ctrl+b>shift+s": "broadcast_input",
+    "ctrl+b>shift+x": "close_session",
+    "ctrl+b>t": "plugin.tmux-compat.menu",
+    "ctrl+b>|": "split_right",
+    "ctrl+backslash": "plugin.tmux-compat.nav_last",
+    "ctrl+h": "plugin.tmux-compat.nav_left",
+    "ctrl+j": "plugin.tmux-compat.nav_down",
+    "ctrl+k": "plugin.tmux-compat.nav_up",
+    "ctrl+l": "plugin.tmux-compat.nav_right",
+    "ctrl+shift+enter": "new_window"
+  },
+  "keymap": "tmux",
+  "material": "Clear",
+  "native_prompt": true,
+  "keymap_prefix": "ctrl+b"
+}

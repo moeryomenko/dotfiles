@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Tern
+Exec="/home/eryoma/.local/share/tern/build/tern" daemon --login
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

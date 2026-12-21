@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "roots": [
+    {
+      "host": "local",
+      "root": "/home/eryoma/.w3m",
+      "used": 1797762026,
+      "open": [],
+      "top": [
+        "w3msrc2537426-0.html",
+        0.0
+      ],
+      "sel": []
+    }
+  ],
+  "tab": "files"
+}

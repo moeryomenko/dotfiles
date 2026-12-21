@@ -1,0 +1,7 @@
+schema = 1
+id = "tmux-compat"
+name = "tmux compat"
+version = "0.1.0"
+description = "tmux keybindings workflows for Tern: vim-aware navigation, floating popups, and tmux-bro workspaces."
+icon = "terminal"
+window = "window.luau"
