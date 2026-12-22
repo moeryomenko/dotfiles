@@ -5,10 +5,7 @@
 # The Ctrl-h/j/k/l bindings from vim-tmux-navigator must decide between
 # forwarding the key to the pane (editor focused) and switching tmux panes.
 # The upstream check inspects the processes attached to the pane tty. That
-# check fails when a shell wrapper runs the shell on a nested pty: atuin's
-# pty-proxy, enabled by default since atuin 18.24, leaves only "atuin" on the
-# pane tty while nvim lives on a second pty, so tmux always stole the keys and
-# nvim never saw them.
+# check misses editors running on a nested pty created by a shell wrapper.
 #
 # Walk the pane's process tree instead. Ancestry does not change when a wrapper
 # inserts itself between tmux and the editor.
