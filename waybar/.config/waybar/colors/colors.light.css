@@ -1,5 +1,7 @@
 /* Tokyo night light color theme */
 
+@define-color bar-bg        #d6d8df;
+@define-color group-bg      #c5c9d4;
 @define-color module-bg     rgba(214, 216, 223, 0.9);
 @define-color tooltip-bg    rgba(214, 216, 223, 0.9);
 @define-color inactive      #707280;

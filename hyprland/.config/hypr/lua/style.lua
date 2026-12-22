@@ -4,7 +4,7 @@ hl.config({
 		gaps_out = 0,
 		layout = "scrolling",
 		allow_tearing = false,
-		border_size = 1
+		border_size = 0
 	},
 	decoration = {
     rounding = 0,

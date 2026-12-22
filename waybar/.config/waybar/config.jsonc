@@ -2,20 +2,21 @@
   "output": "DP-1",
   "layer": "top",
   "position": "top",
-  "height": 26,
-  "margin": "5 5",
+  "height": 24,
   "modules-left": [
-    "group/left-hidden-top",
-    "group/left"
+    "hyprland/workspaces"
   ],
   "modules-center": [
     "clock"
   ],
   "modules-right": [
-    "group/right",
-    "group/right-hidden-top"
+    "group/system",
+    "pulseaudio",
+    "group/connectivity",
+    "tray"
   ],
   "include": [
     "~/.config/waybar/modules.jsonc"
-  ]
+  ],
+  "spacing": 4
 }
