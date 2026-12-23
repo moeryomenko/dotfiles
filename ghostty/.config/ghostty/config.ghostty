@@ -45,6 +45,7 @@ window-decoration = false
 # was startup_mode = "Maximized"
 maximize = true
 # was opacity = 0.8
+background-blur = "macos-glass-clear"
 background-opacity = 0.8
 # was padding x=0 y=0 (Ghostty default is 2, so set explicitly)
 window-padding-x = 0
