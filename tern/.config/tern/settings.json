@@ -3,7 +3,7 @@
   "theme_dark": "nord-frost",
   "theme_light": "eucalyptus",
   "copy_on_select": true,
-  "layout": "Studio",
+  "link_target": "Browser",
   "font_size": 16,
   "ui_font_size": 15,
   "font_family": "GoogleSansCode Nerd Font Mono",
@@ -34,9 +34,11 @@
     },
     {
       "id": "clock"
+    },
+    {
+      "id": "run"
     }
   ],
-  "opacity": 80,
   "prompt_style": "tern",
   "renderer": "integrated",
   "git": {
@@ -87,7 +89,6 @@
     "ctrl+shift+enter": "new_window"
   },
   "keymap": "tmux",
-  "material": "Clear",
   "native_prompt": true,
   "keymap_prefix": "ctrl+b"
 }

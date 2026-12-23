@@ -1,5 +1,35 @@
 model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
+
+[mcp_servers.filesystem]
+command = "npx"
+args = ["--offline", "-y", "@modelcontextprotocol/server-filesystem", "."]
+
+[mcp_servers.semble]
+command = "uvx"
+args = ["--offline", "--from", "semble[mcp]", "semble"]
+
+[mcp_servers.mcp-dap-server]
+command = "mcp-dap-server"
+
+[mcp_servers.atuin]
+command = "/Users/eryoma/.atuin/bin/atuin"
+args = ["mcp"]
+
+[mcp_servers.headroom]
+command = "/Users/eryoma/.local/bin/headroom"
+args = ["mcp", "serve"]
+
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp"]
+
+[mcp_servers.codegraph.tools.codegraph_explore]
+approval_mode = "approve"
+
+[mcp_servers.ts-backend]
+url = "https://ts-backend-mcp-navi.istio.k8s.2gis.dev/mcp"
+
 [tui]
 screen_reader_detection_done = true
 
