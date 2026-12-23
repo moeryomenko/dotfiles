@@ -129,3 +129,5 @@
 	useBitmapBoundaryTraversal = true
 [includeIf "gitdir:~/workspace/"]
 	path = ~/workspace/.gitconfig
+[transfer]
+	connectivityCheck = incremental
