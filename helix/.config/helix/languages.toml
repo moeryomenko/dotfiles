@@ -93,6 +93,32 @@ name = "bash"
 language-servers = ["bashls"]
 
 # ---------------------------------------------------------------------------
+# tmux
+# ---------------------------------------------------------------------------
+# tmux configuration files use tmux's own command syntax (including `%if`
+# directives and `@option` names), not shell syntax. The upstream bash mapping
+# only covers `tmux.conf` and attaches bashls/shfmt, which report shell
+# diagnostics on tmux directives. Map the tmux files here instead, including
+# the theme files sourced from ~/.tmux.conf. The grammar comes from the
+# tree-sitter-tmux project used by nvim-treesitter.
+[[language]]
+name = "tmux"
+scope = "source.tmux"
+file-types = [
+  { glob = "tmux.conf" },
+  { glob = ".tmux.conf" },
+  { glob = "*.tmux.conf" },
+  { glob = ".tmux/themes/*.conf" },
+  { glob = ".config/tmux/themes/*.conf" },
+]
+comment-token = "#"
+indent = { tab-width = 2, unit = "  " }
+
+[[grammar]]
+name = "tmux"
+source = { git = "https://github.com/Freed-Wu/tree-sitter-tmux", rev = "aefc10952f29591208623f8c5e28885fcdbc1379" }
+
+# ---------------------------------------------------------------------------
 # jq / JSON language servers
 # ---------------------------------------------------------------------------
 
