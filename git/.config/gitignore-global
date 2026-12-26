@@ -35,6 +35,7 @@ opencode.json*
 .logs/
 .code-review-graph/
 .agent/
+.star-toml/
 spec/
 .specs/
 .codegraph/

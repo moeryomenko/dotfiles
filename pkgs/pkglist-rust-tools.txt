@@ -15,3 +15,5 @@ elio
 asm-lsp
 # helix/languages.toml -- Bash/sh LSP (bashls)
 bashls
+# helix/languages.toml -- TOML LSP (star-toml-lsp); needs RUSTC_BOOTSTRAP=1
+star-toml-lsp

@@ -155,6 +155,20 @@ language-servers = ["vscode-json-language-server"]
 indent = { tab-width = 2, unit = "  " }
 
 # ---------------------------------------------------------------------------
+# TOML
+# ---------------------------------------------------------------------------
+# star-toml-lsp (https://github.com/seanchatmangpt/star-toml) provides
+# diagnostics, completion, hover, document symbols, and quick fixes for TOML.
+# It replaces Helix's default taplo/tombi servers, which are not installed.
+# The server writes editor-time telemetry under .star-toml/ in the workspace.
+[language-server.star-toml-lsp]
+command = "star-toml-lsp"
+
+[[language]]
+name = "toml"
+language-servers = ["star-toml-lsp"]
+
+# ---------------------------------------------------------------------------
 # Assembly
 # ---------------------------------------------------------------------------
 # Helix's built-in `gas` (.s) and `nasm` (.asm/.S/.nasm) languages already use

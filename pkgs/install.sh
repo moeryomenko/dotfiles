@@ -124,7 +124,13 @@ install_rust_tools() {
     while IFS= read -r pkg; do
         [[ "$pkg" =~ ^#.*$ || -z "$pkg" ]] && continue
         echo "    cargo install $pkg"
-        cargo install "$pkg" 2>/dev/null || echo "    WARNING: $pkg failed (non-fatal)"
+        if [[ "$pkg" == "star-toml-lsp" ]]; then
+            # star-toml-lsp pulls wasm4pm-compat, which uses nightly-only
+            # feature gates; RUSTC_BOOTSTRAP lets stable rustc build it.
+            RUSTC_BOOTSTRAP=1 cargo install "$pkg" --locked 2>/dev/null || echo "    WARNING: $pkg failed (non-fatal)"
+        else
+            cargo install "$pkg" 2>/dev/null || echo "    WARNING: $pkg failed (non-fatal)"
+        fi
     done < "$DOTFILES_PKGS/pkglist-rust-tools.txt"
     echo "    done."
 }
