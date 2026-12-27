@@ -101,6 +101,14 @@ language-servers = ["bashls"]
 # diagnostics on tmux directives. Map the tmux files here instead, including
 # the theme files sourced from ~/.tmux.conf. The grammar comes from the
 # tree-sitter-tmux project used by nvim-treesitter.
+#
+# tmux-language-server (Rust, /home/eryoma/workspace/tmux-language-server)
+# provides diagnostics, completion, hover, and document links over stdio.
+# Empty roots keep it working in $HOME and outside Git repositories; relative
+# paths in tmux directives resolve from the document directory by default.
+[language-server.tmux-language-server]
+command = "tmux-language-server"
+
 [[language]]
 name = "tmux"
 scope = "source.tmux"
@@ -111,8 +119,10 @@ file-types = [
   { glob = ".tmux/themes/*.conf" },
   { glob = ".config/tmux/themes/*.conf" },
 ]
+roots = []
 comment-token = "#"
 indent = { tab-width = 2, unit = "  " }
+language-servers = ["tmux-language-server"]
 
 [[grammar]]
 name = "tmux"
