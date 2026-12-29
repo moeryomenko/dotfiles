@@ -10,6 +10,14 @@ hl.window_rule({
 	scrolling_width = 0.25,
 })
 
+hl.window_rule({
+	name = "nordend",
+	match = { class = "^nordend$" },
+	float = true,
+	size = "monitor_w*0.5 monitor_h*0.6",
+	center = true,
+})
+
 -- screepy capture overlay: show without an opening animation
 hl.layer_rule({
 	name = "screepy",

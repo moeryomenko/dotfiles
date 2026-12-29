@@ -1,0 +1,10 @@
+# Written by Nordend's settings panel. Values here override config.toml.
+# Use Reset in the settings panel to remove overrides.
+
+[window]
+title_bar = "integrated"
+background_opacity = 0.7
+
+[view]
+per_folder = true
+scrollbar_always_visible = false
