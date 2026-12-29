@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tern
+Exec="/home/eryoma/.local/share/tern/build/tern" --open-url %u
+MimeType=x-scheme-handler/tern;
+Icon=so.stencil.tern
+NoDisplay=true
+Terminal=false

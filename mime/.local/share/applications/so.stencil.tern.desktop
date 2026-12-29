@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tern
+Exec="/home/eryoma/.local/share/tern/build/tern"
+Icon=so.stencil.tern
+StartupWMClass=so.stencil.tern
+Terminal=false
+Categories=System;TerminalEmulator;
+X-TerminalArgExec=-e
