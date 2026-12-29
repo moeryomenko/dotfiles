@@ -1,54 +1,79 @@
-nvim/.config/nvim/plugin/
-fish/.config/fish/fish_variables
-fish/.config/fish/fish_plugins
-fish/.config/fish/functions/_fzf_*
-fish/.config/fish/functions/fisher.fish
-fish/.config/fish/functions/fzf_configure_bindings.fish
-fish/.config/fish/completions
-nvim/.config/nvim/db_ui/
-vim/.vim/autoload/
-vim/.vim/plugged/
-*.netrwhist
-nvim/.config/nvim/lua/plugins/lock.json
-gtk/.config/gtk-3.0/bookmarks
-cmus/.config/cmus/autosave
-cmus/.config/cmus/cache
-cmus/.config/cmus/command-history
-cmus/.config/cmus/lib.pl
-cmus/.config/cmus/playlists/
-cmus/.config/cmus/search-history
-gpg/.gnupg/private-keys-v1.d/
-gpg/.gnupg/pubring.kbx
-gpg/.gnupg/pubring.kbx~
-gpg/.gnupg/trustdb.gpg
-gpg/.gnupg/random_seed
-fish/.config/fish/config.local.fish
-fish/.config/fish/conf.d/fish_frozen_key_bindings.fish
-hyprland.lua.example
-!/hyprland/.config/hypr/.luarc.json
-gpg/.gnupg/tofu.db
-.codegraph/
-AGENTS.md
-.plans/
-firefox/neon_dreams.xpi
-gpg/.gnupg/*.workstation.*
-containers/.config/containers/systemd/capishim*
-containers/.config/containers/systemd/k8netd.container
-containers/.config/containers/systemd/cluster-api-hypervisor.container
-opencode/.config/opencode/service.json
-.serena/
-containers/.config/containers/systemd/k8labs-hypervisor-agent.container
-gpg/.gnupg/openpgp-revocs.d/
-containers/.config/containers/systemd/cluster-api-hypervisor.container
-containers/.config/containers/systemd/registry.container
-
-# shellspec specs are not RSpec directories
-!git/tests/spec/
-
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# cmus
+cmus/.config/cmus/autosave
+cmus/.config/cmus/cache
+cmus/.config/cmus/command-history
+cmus/.config/cmus/lib.pl
+cmus/.config/cmus/playlists/
+cmus/.config/cmus/search-history
+
+# CodeGraph
+.codegraph/
+
+# Containers
+containers/.config/containers/systemd/capishim*
+containers/.config/containers/systemd/k8netd.container
+containers/.config/containers/systemd/cluster-api-hypervisor.container
+containers/.config/containers/systemd/k8labs-hypervisor-agent.container
+containers/.config/containers/systemd/registry.container
+
+# Firefox
+firefox/neon_dreams.xpi
+
+# Fish
+fish/.config/fish/fish_variables
+fish/.config/fish/fish_plugins
+fish/.config/fish/functions/_fzf_*
+fish/.config/fish/functions/fisher.fish
+fish/.config/fish/functions/fzf_configure_bindings.fish
+fish/.config/fish/completions
+fish/.config/fish/config.local.fish
+fish/.config/fish/conf.d/fish_frozen_key_bindings.fish
+
+# GnuPG
+gpg/.gnupg/private-keys-v1.d/
+gpg/.gnupg/pubring.kbx
+gpg/.gnupg/pubring.kbx~
+gpg/.gnupg/trustdb.gpg
+gpg/.gnupg/random_seed
+gpg/.gnupg/tofu.db
+gpg/.gnupg/*.workstation.*
+gpg/.gnupg/openpgp-revocs.d/
 gpg/.gnupg/public-keys.d/
+
+# GTK
+gtk/.config/gtk-3.0/bookmarks
+
+# Hyprland
+hyprland.lua.example
+!/hyprland/.config/hypr/.luarc.json
+
+# OpenCode
+AGENTS.md
+.plans/
+opencode/.config/opencode/service.json
+
+# Serena
+.serena/
+
+# shellspec specs are not RSpec directories
+!git/tests/spec/
+
+# Tern runtime files
+/mime/.local/share/applications/intent.cache
+/tern/.config/tern/account.lock
+/tern/.config/tern/files.json
+
+# Vim and Neovim
+vim/.vim/autoload/
+vim/.vim/plugged/
+nvim/.config/nvim/plugin/
+nvim/.config/nvim/db_ui/
+nvim/.config/nvim/lua/plugins/lock.json
+*.netrwhist
