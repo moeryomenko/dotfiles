@@ -55,8 +55,10 @@ end
 hl.bind("Print", screepy("open"))
 hl.bind("SHIFT + Print", screepy("screen"))
 hl.bind(vars.mainMod .. " + Print", screepy("open --mode window"))
-hl.bind(vars.mainMod .. " + R", screepy("record"))
-hl.bind(vars.mainMod .. " + SHIFT + R", screepy("stop"))
+-- hl.bind(vars.mainMod .. " + R", screepy("record"))
+-- hl.bind(vars.mainMod .. " + SHIFT + R", screepy("stop"))
+hl.bind(vars.mainMod .. "+ R", hl.dsp.exec_cmd("~/.config/hypr/bin/screen-record.sh"))
+hl.bind(vars.mainMod .. "+ SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/bin/screen-record.sh stop"))
 
 -- Audio
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"),
