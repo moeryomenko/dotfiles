@@ -18,6 +18,14 @@ hl.window_rule({
 	center = true,
 })
 
+hl.window_rule({
+	name = "strata",
+	match = { class = "io.github.lgse.Strata" },
+	float = true,
+	size = "monitor_w*0.8 monitor_h*0.8",
+	center = true,
+})
+
 -- screepy capture overlay: show without an opening animation
 hl.layer_rule({
 	name = "screepy",

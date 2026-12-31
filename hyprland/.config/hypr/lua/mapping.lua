@@ -7,8 +7,7 @@ hl.bind(vars.mainMod .. " + ALT + M", hl.dsp.exec_cmd("exit"))
 hl.bind(vars.mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 
 hl.bind(vars.mainMod .. " + D", hl.dsp.exec_cmd(vars.menu))
-hl.bind(vars.mainMod .. " + E", hl.dsp.exec_cmd("nordend --activate"))
-hl.bind(vars.mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("nordend --new-window"))
+hl.bind(vars.mainMod .. " + E", hl.dsp.exec_cmd("strata"))
 
 hl.bind(vars.mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(vars.mainMod .. " + F", hl.dsp.window.fullscreen())

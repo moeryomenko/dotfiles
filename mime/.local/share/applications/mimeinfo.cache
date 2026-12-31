@@ -132,3 +132,4 @@ video/x-matroska=so.stencil.tern.open.desktop;
 video/x-msvideo=so.stencil.tern.open.desktop;
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop;
 x-scheme-handler/tern=so.stencil.tern.url.desktop;
+x-scheme-handler/trash=io.github.lgse.Strata.desktop;
