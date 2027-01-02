@@ -1,5 +1,11 @@
 [Default Applications]
 
+# Web browser — Firefox
+x-scheme-handler/http=firefox.desktop;
+x-scheme-handler/https=firefox.desktop;
+text/html=firefox.desktop;
+application/xhtml+xml=firefox.desktop;
+
 # Text editor — Helix
 text/plain=helix.desktop;
 text/english=helix.desktop;
@@ -102,9 +108,7 @@ application/pdf=org.pwmt.zathura-pdf-poppler.desktop;
 image/vnd.djvu=org.pwmt.zathura-djvu.desktop;
 image/vnd.djvu+multipage=org.pwmt.zathura-djvu.desktop;
 
-# Claude Code cli url handler
-x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 # inode/directory=nordend.desktop
 inode/directory=io.github.lgse.Strata.desktop
 x-scheme-handler/tern=so.stencil.tern.url.desktop
-x-scheme-handler/codex=chatgpt.desktop
+# x-scheme-handler/codex=chatgpt.desktop
